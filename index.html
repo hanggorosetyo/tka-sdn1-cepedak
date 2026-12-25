@@ -68,6 +68,11 @@
         </div>
         <div class="truncate">
           <h1 class="font-bold text-sm sm:text-base md:text-lg tracking-wide leading-tight truncate">
+            SIMULASI TKA - SDN 1 CEPEDAK
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-100 truncate">Bahasa Indonesia • Paket 1 • Kec. Bruno, Kab. Purworejo</p>
+        </div>
+      </div>
       <!-- Kanan: Info Peserta & Tombol Atur Gambar -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="openImageManager()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Muat atau Ganti Gambar Ilustrasi Teks 1-10">
@@ -116,13 +121,20 @@
             <input type="text" id="student-name" placeholder="Contoh: Bima Pratama"
               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm" />
           </div>
-          <div>
-            <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
-            <select id="student-class"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm bg-white">
-              <option value="Kelas 5">Kelas 5</option>
-              <option value="Kelas 6">Kelas 6</option>
-            </select>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+              <select id="student-class"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm bg-white">
+                <option value="Kelas 5">Kelas 5</option>
+                <option value="Kelas 6">Kelas 6</option>
+              </select>
+            </div>
+            <div>
+              <label for="student-absen" class="block text-sm font-semibold text-slate-700 mb-1">No. Absen</label>
+              <input type="number" id="student-absen" min="1" placeholder="Contoh: 12"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm" />
+            </div>
           </div>
         </div>
 
@@ -225,7 +237,7 @@
         <p id="result-student-info" class="text-blue-100 text-sm mt-1">SDN 1 Cepedak • Kecamatan Bruno, Kabupaten Purworejo</p>
       </div>
       <div class="p-6">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mb-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mb-4">
           <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
             <div class="text-xs font-semibold text-blue-700 uppercase">Nilai Akhir</div>
             <div id="score-final" class="text-4xl font-extrabold text-[#1b4f9c] mt-1">0</div>
@@ -243,6 +255,12 @@
             <div class="text-3xl font-extrabold text-slate-700 mt-1">30</div>
           </div>
         </div>
+
+        <!-- Status Pengiriman Otomatis ke Google Sheets -->
+        <div id="status-kirim" class="mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-blue-50 border-blue-200 text-[#1b4f9c]">
+          ⏳ Sedang mengirim nilai otomatis ke rekap guru...
+        </div>
+
         <div class="flex flex-wrap justify-center gap-3">
           <button onclick="restartExam()"
             class="px-6 py-2.5 rounded-full bg-[#1b4f9c] hover:bg-[#153e7b] text-white font-bold text-sm shadow-md transition">
@@ -297,6 +315,7 @@
       <div class="p-5 text-sm text-slate-700 space-y-2.5">
         <p><strong>Sekolah:</strong> SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo</p>
         <p><strong>Mata Pelajaran:</strong> Bahasa Indonesia (Kelas 5 &amp; 6)</p>
+        <p><strong>Paket Soal:</strong> Paket 1</p>
         <p><strong>Jumlah Soal:</strong> 30 Soal (10 Teks Stimulus)</p>
         <p><strong>Bentuk Soal:</strong> Pilihan Ganda (PG), Pilihan Ganda Kompleks (Kotak Centang), dan Tabel Benar-Salah / Sesuai-Tidak Sesuai.</p>
         <p><strong>Alokasi Waktu:</strong> 75 Menit</p>
@@ -340,7 +359,7 @@
       <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4">
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
           <div class="font-bold text-[#1b4f9c]">Cara Menampilkan Gambar:</div>
-          <p>1. <strong>Otomatis (Offline Folder):</strong> Buat folder bernama <code>images</code> di lokasi yang sama dengan file <code>simulasi_tka_sdn1_cepedak.html</code>, lalu simpan gambar dengan nama <code>teks1.jpeg</code> sampai <code>teks10.jpeg</code>.</p>
+          <p>1. <strong>Otomatis (Offline Folder):</strong> Buat folder bernama <code>images</code> di lokasi yang sama dengan file <code>index.html</code>, lalu simpan gambar dengan nama <code>teks1.jpeg</code> sampai <code>teks10.jpeg</code>.</p>
           <p>2. <strong>Muat Langsung (Dari Komputer/HP):</strong> Klik tombol <strong>"Pilih / Ganti Gambar"</strong> pada masing-masing baris di bawah. Gambar akan langsung tampil otomatis di panel bacaan (tersimpan sementara di browser).</p>
         </div>
         <div id="image-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -359,6 +378,14 @@
   </div>
 
   <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE SHEETS & IDENTITAS PAKET SOAL
+    // (Saat membuat mapel atau paket baru, cukup ubah MAPEL_SOAL dan PAKET_SOAL)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxB1hliJk_sb5jg3tapcyIpJxahjL8OR_NJShWRqs26yhk6leevUmZKT3Rw-w6vP2ajFQ/exec";
+    const MAPEL_SOAL = "Bahasa Indonesia";
+    const PAKET_SOAL = "Paket 1";
+
     // =========================================================================
     // DATA 10 TEKS STIMULUS (SESUAI PERCAKAPAN)
     // =========================================================================
@@ -867,6 +894,7 @@
     let fontSize = 'md';
     let studentName = 'Peserta Ujian';
     let studentClass = 'Kelas 5';
+    let studentAbsen = '-';
     let customImages = {}; // Menyimpan data URL gambar yang diunggah guru { [passageId]: dataUrl }
 
     // Pemetaan panduan file gambar default
@@ -896,9 +924,11 @@
     // Mulai Ujian
     function startExam() {
       const nameInput = document.getElementById('student-name').value.trim();
+      const absenInput = document.getElementById('student-absen').value.trim();
       studentName = nameInput || 'Peserta Ujian';
       studentClass = document.getElementById('student-class').value;
-      document.getElementById('participant-badge').textContent = `${studentName} (${studentClass})`;
+      studentAbsen = absenInput || '-';
+      document.getElementById('participant-badge').textContent = `${studentName} (${studentClass} • No. ${studentAbsen})`;
 
       document.getElementById('start-screen').classList.add('hidden');
       document.getElementById('exam-screen').classList.remove('hidden');
@@ -1258,6 +1288,42 @@
       return '';
     }
 
+    // Kirim Nilai Otomatis ke Google Sheets
+    function kirimNilaiKeSheets(skor, benar, salah) {
+      const statusEl = document.getElementById('status-kirim');
+      const payload = {
+        nama: studentName,
+        kelas: studentClass,
+        absen: studentAbsen,
+        mapel: MAPEL_SOAL,
+        paket: PAKET_SOAL,
+        skor: skor,
+        benar: benar,
+        salah: salah
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.className = "mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-emerald-50 border-emerald-200 text-emerald-700";
+          statusEl.innerText = "✅ Nilai berhasil terkirim otomatis ke rekap guru (Google Sheets).";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.className = "mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-rose-50 border-rose-200 text-rose-700";
+          statusEl.innerText = "⚠️ Gagal mengirim otomatis. Silakan tangkap layar (screenshot) nilai ini untuk diberikan ke guru.";
+        }
+      });
+    }
+
     function confirmFinishExam() {
       clearInterval(timerInterval);
       closeFinishModal();
@@ -1282,16 +1348,20 @@
         `;
       }).join('');
 
+      const wrongCount = QUESTIONS.length - correctCount;
       const score = Math.round((correctCount / QUESTIONS.length) * 100);
-      document.getElementById('result-student-info').textContent = `${studentName} (${studentClass}) • SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo`;
+      document.getElementById('result-student-info').textContent = `${studentName} (${studentClass} • No. ${studentAbsen}) • SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo`;
       document.getElementById('score-final').textContent = score;
       document.getElementById('score-correct').textContent = correctCount;
-      document.getElementById('score-wrong').textContent = QUESTIONS.length - correctCount;
+      document.getElementById('score-wrong').textContent = wrongCount;
       document.getElementById('review-container').innerHTML = reviewHtml;
 
       document.getElementById('exam-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Kirim otomatis ke Google Sheets
+      kirimNilaiKeSheets(score, correctCount, wrongCount);
     }
 
     function restartExam() {
@@ -1301,6 +1371,11 @@
       currentIndex = 0;
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('start-screen').classList.remove('hidden');
+      const statusEl = document.getElementById('status-kirim');
+      if (statusEl) {
+        statusEl.className = "mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-blue-50 border-blue-200 text-[#1b4f9c]";
+        statusEl.innerText = "⏳ Sedang mengirim nilai otomatis ke rekap guru...";
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
