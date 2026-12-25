@@ -1326,11 +1326,19 @@
         ctx.fillText(tanggal, W * 0.490, H * 0.805);
 
         // Unduh otomatis sebagai PNG
-        const link = document.createElement('a');
-        const namaFile = (studentName || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
-        link.download = `Sertifikat_TKA_${MAPEL_SOAL.replace(/\s+/g, '_')}_${namaFile}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        const namaFile = `Sertifikat_TKA_${MAPEL_SOAL}_${(studentName || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+const dataUrl = canvas.toDataURL('image/png');
+
+if (window.AndroidApp && window.AndroidApp.saveCertificate) {
+  // Jika dibuka lewat Aplikasi Android WebView
+  window.AndroidApp.saveCertificate(dataUrl, namaFile);
+} else {
+  // Jika dibuka lewat Browser biasa (Chrome / Laptop)
+  const link = document.createElement('a');
+  link.download = namaFile;
+  link.href = dataUrl;
+  link.click();
+}
       };
 
       // Fallback jika gambar template belum terunggah/gagal dimuat
