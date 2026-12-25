@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi TKA Bahasa Indonesia Paket 2 - SDN 1 Cepedak (Kec. Bruno, Kab. Purworejo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #eef2f6;
+      color: #1e293b;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    .font-sm { font-size: 0.875rem; line-height: 1.5; }
+    .font-md { font-size: 1rem; line-height: 1.65; }
+    .font-lg { font-size: 1.15rem; line-height: 1.75; }
+    input[type="radio"], input[type="checkbox"] {
+      width: 1.2rem; height: 1.2rem; accent-color: #1b4f9c; cursor: pointer;
+    }
+    .anbk-header {
+      background: linear-gradient(90deg, #163f7d 0%, #1b4f9c 60%, #2563eb 100%);
+    }
+    .pill-shadow { box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12); }
+    .bg-anbk-pattern {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-anbk-pattern">
+
+  <!-- HEADER UTAMA -->
+  <header class="anbk-header text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 border-2 border-yellow-300 flex items-center justify-center flex-shrink-0 shadow-md overflow-hidden p-0.5">
+          <img src="images/logo_sd.png" alt="Logo SDN 1 Cepedak" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;" class="w-6 h-6 text-[#1b4f9c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="font-bold text-sm sm:text-base md:text-lg tracking-wide leading-tight truncate">
+            SIMULASI TKA - SDN 1 CEPEDAK
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-100 truncate">Bahasa Indonesia • Paket 2 • Kec. Bruno, Kab. Purworejo</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold transition">
+          ← Portal Utama
+        </a>
+        <div class="hidden md:flex items-center gap-2.5 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="participant-badge" class="font-semibold">Peserta Ujian</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LAYAR AWAL -->
+  <main id="start-screen" class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#1b4f9c] text-white px-6 py-5 text-center">
+        <div class="mx-auto mb-3 w-20 h-20 sm:w-24 sm:h-24 bg-white/95 rounded-2xl p-1.5 shadow-lg border-2 border-yellow-300 flex items-center justify-center">
+          <img src="images/logo_sd.png" alt="Logo SDN 1 Cepedak" class="w-full h-full object-contain" onerror="this.parentElement.style.display='none';" />
+        </div>
+        <span class="inline-block bg-yellow-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          Aplikasi CBT Sekolah
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Simulasi TKA Bahasa Indonesia</h2>
+        <p class="text-blue-100 text-sm mt-1">Paket 2 (Literasi Membaca &amp; Memirsa) • SDN 1 Cepedak</p>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
+            <div class="text-lg sm:text-xl font-extrabold text-[#1b4f9c]">30</div>
+            <div class="text-xs text-slate-600 font-medium">Total Soal</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-xl p-3">
+            <div class="text-lg sm:text-xl font-extrabold text-amber-600">75</div>
+            <div class="text-xs text-slate-600 font-medium">Menit Waktu</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3">
+            <div class="text-lg sm:text-xl font-extrabold text-emerald-600">5</div>
+            <div class="text-xs text-slate-600 font-medium">Wacana Stimulus</div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+            <input type="text" id="student-name" placeholder="Contoh: Raka Pratama"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+              <select id="student-class"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm bg-white">
+                <option value="Kelas 5">Kelas 5</option>
+                <option value="Kelas 6">Kelas 6</option>
+              </select>
+            </div>
+            <div>
+              <label for="student-absen" class="block text-sm font-semibold text-slate-700 mb-1">No. Absen</label>
+              <input type="number" id="student-absen" min="1" placeholder="Contoh: 12"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1b4f9c] text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-slate-800">Petunjuk Pengerjaan:</div>
+          <p>• Bacalah teks wacana, cerita fiksi, puisi, dan infografis di panel kiri dengan saksama.</p>
+          <p>• Terdapat soal Pilihan Ganda (PG), PG Kompleks (centang lebih dari satu), dan Tabel Benar/Salah atau Sesuai/Tidak Sesuai.</p>
+          <p>• Nilai otomatis terkirim ke rekap guru &amp; sertifikat dapat langsung diunduh.</p>
+        </div>
+
+        <button onclick="startExam()"
+          class="w-full py-3 rounded-xl bg-[#1b4f9c] hover:bg-[#153e7b] active:scale-[0.99] text-white font-bold text-base shadow-md transition">
+          Mulai Mengerjakan →
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LAYAR UJIAN UTAMA -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col max-w-[1440px] w-full mx-auto px-2 sm:px-4 pt-3 pb-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 flex-1 flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <div class="text-base sm:text-lg font-extrabold text-slate-800">
+            Soal nomor <span id="current-q-num" class="text-[#1b4f9c]">1</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+            <span>Ukuran font:</span>
+            <button onclick="setFontSize('sm')" id="font-btn-sm" class="px-1.5 py-0.5 rounded font-bold hover:bg-slate-100 text-xs">A</button>
+            <button onclick="setFontSize('md')" id="font-btn-md" class="px-1.5 py-0.5 rounded font-bold bg-blue-100 text-[#1b4f9c] text-sm">A</button>
+            <button onclick="setFontSize('lg')" id="font-btn-lg" class="px-1.5 py-0.5 rounded font-bold hover:bg-slate-100 text-base">A</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button onclick="openInfoModal()" class="px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+            INFORMASI SOAL
+          </button>
+          <div class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 shadow-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="hidden sm:inline font-normal text-slate-500">Sisa Waktu:</span>
+            <span id="timer-display" class="font-mono text-[#1b4f9c]">01:15:00</span>
+          </div>
+          <button onclick="openQuestionList()" class="px-3.5 py-1.5 rounded-full bg-[#1b4f9c] hover:bg-[#153e7b] text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+            <span>Daftar Soal</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 min-h-[460px] lg:h-[calc(100vh-230px)] lg:overflow-hidden">
+        <div id="stimulus-panel" class="p-4 sm:p-6 min-h-0 lg:h-full overflow-y-auto custom-scroll bg-white font-md"></div>
+        <div id="question-panel" class="p-4 sm:p-6 min-h-0 lg:h-full overflow-y-auto custom-scroll bg-slate-50/40 font-md"></div>
+      </div>
+    </div>
+
+    <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-between gap-2 sm:gap-4 px-1">
+      <button id="prev-btn" onclick="prevQuestion()"
+        class="flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm pill-shadow flex items-center justify-center gap-2 transition">
+        <span>❮</span> Soal sebelumnya
+      </button>
+      <label class="flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm pill-shadow cursor-pointer select-none transition">
+        <input type="checkbox" id="flag-checkbox" onchange="toggleFlag()" class="w-4 h-4 accent-slate-900" />
+        <span>Ragu-ragu</span>
+      </label>
+      <button id="next-btn" onclick="nextQuestion()"
+        class="flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm pill-shadow flex items-center justify-center gap-2 transition">
+        <span id="next-btn-text">Soal berikutnya</span> <span>❯</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LAYAR HASIL & PEMBAHASAN -->
+  <main id="result-screen" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="anbk-header text-white p-6 text-center">
+        <h2 class="text-2xl font-extrabold">Hasil Simulasi TKA Bahasa Indonesia</h2>
+        <p id="result-student-info" class="text-blue-100 text-sm mt-1">SDN 1 Cepedak • Kecamatan Bruno, Kabupaten Purworejo</p>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mb-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+            <div class="text-xs font-semibold text-blue-700 uppercase">Nilai Akhir</div>
+            <div id="score-final" class="text-4xl font-extrabold text-[#1b4f9c] mt-1">0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Benar</div>
+            <div id="score-correct" class="text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+            <div class="text-xs font-semibold text-rose-700 uppercase">Salah / Kosong</div>
+            <div id="score-wrong" class="text-3xl font-extrabold text-rose-600 mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-semibold text-slate-600 uppercase">Total Soal</div>
+            <div class="text-3xl font-extrabold text-slate-700 mt-1">30</div>
+          </div>
+        </div>
+
+        <div id="status-kirim" class="mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-blue-50 border-blue-200 text-[#1b4f9c]">
+          ⏳ Sedang mengirim nilai otomatis ke rekap guru...
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="restartExam()" class="px-6 py-2.5 rounded-full bg-[#1b4f9c] hover:bg-[#153e7b] text-white font-bold text-sm shadow-md transition">
+            ↻ Mulai Ulang
+          </button>
+          <a href="index.html" class="px-6 py-2.5 rounded-full bg-slate-600 hover:bg-slate-700 text-white font-bold text-sm shadow-md transition">
+            ⌂ Kembali ke Portal
+          </a>
+          <button onclick="window.print()" class="px-6 py-2.5 rounded-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-md transition">
+            🖨 Cetak Hasil
+          </button>
+          <button onclick="unduhSertifikat()" class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center gap-1.5">
+            🏅 Unduh Sertifikat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-6">
+      <h3 class="text-lg font-extrabold text-[#1b4f9c] border-b border-slate-200 pb-3 mb-4">
+        Kunci Jawaban &amp; Pembahasan Lengkap (Nomor 1–30)
+      </h3>
+      <div id="review-container" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <!-- MODAL DAFTAR SOAL -->
+  <div id="question-list-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="bg-[#1b4f9c] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">Daftar Soal (1–30)</h3>
+        <button onclick="closeQuestionList()" class="text-white/80 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5">
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 mb-5"></div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 border-t border-slate-200 pt-3">
+          <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-900 inline-block"></span> Sudah dijawab</span>
+          <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Ragu-ragu</span>
+          <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border-2 border-slate-300 inline-block"></span> Belum dijawab</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFO -->
+  <div id="info-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-blue-600 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">Informasi Paket Soal</h3>
+        <button onclick="closeInfoModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 text-sm text-slate-700 space-y-2">
+        <p><strong>Sekolah:</strong> SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo</p>
+        <p><strong>Mata Pelajaran:</strong> Bahasa Indonesia (Kelas 5 &amp; 6)</p>
+        <p><strong>Paket Soal:</strong> Paket 2 (Literasi Membaca &amp; Memirsa)</p>
+        <p><strong>Jumlah Soal:</strong> 30 Soal (Teks Informasi, Cerita Fiksi, Puisi, Infografis, &amp; Kebahasaan)</p>
+        <p><strong>Bentuk Soal:</strong> Pilihan Ganda (PG), PG Kompleks (Kotak Centang), Tabel Benar/Salah atau Sesuai/Tidak Sesuai.</p>
+        <div class="pt-2 text-right">
+          <button onclick="closeInfoModal()" class="px-4 py-1.5 rounded-lg bg-[#1b4f9c] text-white font-semibold text-xs">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SELESAI -->
+  <div id="finish-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-[#1b4f9c] text-white px-5 py-3.5">
+        <h3 class="font-bold text-base">Konfirmasi Selesai Ujian</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="finish-modal-msg" class="text-sm text-slate-700"></p>
+        <div class="flex justify-end gap-2.5">
+          <button onclick="closeFinishModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            Kembali ke Soal
+          </button>
+          <button onclick="confirmFinishExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+            Ya, Lihat Nilai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxB1hliJk_sb5jg3tapcyIpJxahjL8OR_NJShWRqs26yhk6leevUmZKT3Rw-w6vP2ajFQ/exec";
+    const MAPEL_SOAL = "Bahasa Indonesia";
+    const PAKET_SOAL = "Paket 2";
+
+    // KUMPULAN 5 WACANA STIMULUS LITERASI
+    const STIMULUS = {
+      gula_semut: {
+        title: "Menjaga Tradisi Gula Semut di Perbukitan Bruno",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/bindo2_gula_semut.jpg" alt="Ilustrasi Perajin Gula Semut di Bruno"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Di perbukitan Kecamatan Bruno, Kabupaten Purworejo, banyak pohon kelapa tumbuh subur. Dari pohon-pohon inilah masyarakat setempat mengolah <strong>nira kelapa</strong> menjadi gula semut. Berbeda dengan gula merah cetak, gula semut berbentuk serbuk halus seperti kristal berwarna cokelat keemasan.</p>
+            <p>Proses pembuatan gula semut membutuhkan kesabaran. Pada pagi dan sore hari, penderes menyadap nira dari bunga kelapa menggunakan wadah bersih. Nira tersebut kemudian disaring dan direbus di atas tungku kayu bakar sambil terus diaduk hingga mengental. Setelah mengental, api dikecilkan dan gula digosok menggunakan batok kelapa sampai menjadi serbuk kering.</p>
+            <p>Gula semut khas Bruno terkenal memiliki aroma harum alami dan lebih tahan lama saat disimpan. Selain dikonsumsi sendiri, produk lokal ini kini dipasarkan ke berbagai kota bahkan diekspor ke luar negeri. Hal ini tentu membantu meningkatkan perekonomian keluarga di desa.</p>
+          </div>`
+      },
+      cerita_fiksi: {
+        title: "Misteri Buku Catatan di Taman Baca Desa",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/bindo2_taman_baca.jpg" alt="Ilustrasi Anak-Anak di Taman Baca Desa"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Sore itu, hujan rintik-rintik mulai membasahi halaman Taman Baca Desa Cepedak. <strong>Laras</strong> dan <strong>Bagas</strong> sedang merapikan rak buku setelah selesai belajar bersama. Tiba-tiba, sebuah buku catatan bersampul biru terjatuh dari balik rak paling pojok.</p>
+            <p>"Wah, buku siapa ini, Ras?" tanya Bagas sambil memungutnya. Di halaman depan tidak tertulis nama pemiliknya, hanya ada gambar sebuah pohon beringin besar dan alamat sebuah rumah di dekat lapangan desa.</p>
+            <p>Bagas sempat mengusulkan agar buku itu disimpan saja, tetapi Laras menggeleng. "Jangan, Gas. Siapa tahu pemiliknya sedang kebingungan mencari buku ini karena berisi catatan penting," ujar Laras lembut. Meskipun hari mulai senja, mereka berdua bersepakat menitipkan buku itu kepada Bu Rina, petugas taman baca, dan menempelkan pengumuman kecil di papan informasi.</p>
+            <p>Keesokan harinya, seorang siswa kelas 6 bernama <strong>Dito</strong> datang dengan wajah lega. Ternyata buku itu berisi rangkuman materi lomba cerdas cermat yang akan diikutinya minggu depan. Dito mengucapkan terima kasih kepada Laras dan Bagas atas kejujuran mereka.</p>
+          </div>`
+      },
+      infografis_sampah: {
+        title: "Infografis: Gerakan Pilah Sampah SDN 1 Cepedak",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/bindo2_pilah_sampah.jpg" alt="Infografis Pilah Sampah Organik dan Anorganik"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p class="text-sm text-slate-600 italic">Amati informasi pada poster gerakan lingkungan sekolah berikut:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="font-bold text-emerald-800 mb-1">🟢 Tempat Sampah Hijau (Organik)</div>
+                <p>Untuk sampah yang mudah membusuk: daun kering, sisa buah, kulit pisang, dan sisa makanan. <strong>Manfaat:</strong> dapat diolah menjadi pupuk kompos untuk kebun sekolah.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="font-bold text-amber-800 mb-1">🟡 Tempat Sampah Kuning (Anorganik)</div>
+                <p>Untuk sampah yang sulit terurai: botol plastik, bungkus makanan ringan, kaleng, dan sedotan. <strong>Manfaat:</strong> dapat didaur ulang menjadi kerajinan tangan atau dijual ke bank sampah.</p>
+              </div>
+            </div>
+            <p class="text-xs font-semibold text-slate-700 bg-blue-50 border border-blue-200 p-2.5 rounded-lg">📌 Aturan Sekolah: Setiap hari Jumat pukul 07.00–07.30 diadakan <em>Jumat Bersih</em>. Siswa diimbau membawa botol minum sendiri (tumbler) untuk mengurangi sampah plastik.</p>
+          </div>`
+      },
+      puisi_hujan: {
+        title: "Puisi: Hujan di Perbukitan Pagi",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/bindo2_puisi_alam.jpg" alt="Ilustrasi Hujan Pagi di Perbukitan Hijau"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <div class="bg-slate-50 border-l-4 border-[#1b4f9c] p-4 rounded-r-xl italic text-slate-800 space-y-3 font-medium">
+              <p>Rintik bening mengetuk genting tanah,<br>Menyapa pagi di balik kabut tipis.<br>Daun-daun bambu menari riang,<br>Menyambut tetes air dari langit yang biru.</p>
+              <p>Sungai kecil bernyanyi merdu di lembah,<br>Membawa sejuk hingga ke halaman sekolah.<br>Terima kasih hujan, anugerah Sang Pencipta,<br>Menghidupkan sawah dan kebun kami semua.</p>
+            </div>
+          </div>`
+      },
+      prosedur_kompos: {
+        title: "Teks Prosedur: Cara Membuat Kompos Sederhana",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/bindo2_kompos.jpg" alt="Ilustrasi Langkah Membuat Pupuk Kompos"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Sampah daun kering di halaman sekolah tidak perlu dibakar. Kita dapat mengolahnya menjadi <strong>pupuk kompos</strong> yang menyuburkan tanaman. Berikut langkah-langkah membuatnya:</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-sm">
+              <li>Kumpulkan daun kering, sisa sayuran, atau kulit buah di satu tempat.</li>
+              <li>Cacah sampah organik menjadi potongan kecil agar lebih cepat membusuk.</li>
+              <li>Masukkan potongan sampah ke dalam ember atau lubang tanah, lalu lapisi sedikit tanah.</li>
+              <li>Siram dengan air secukupnya agar tumpukan menjadi lembap (tidak terlalu basah).</li>
+              <li>Tutup wadah dengan rapat dan aduk seminggu sekali selama 3–4 minggu.</li>
+            </ol>
+            <p class="text-sm">Setelah berwarna hitam kecokelatan dan tidak berbau busuk, kompos siap digunakan untuk memupuk tanaman di kebun sekolah.</p>
+          </div>`
+      }
+    };
+
+    const QUESTIONS = [
+      // ---------------- STIMULUS 1: GULA SEMUT (1 - 6) ----------------
+      {
+        id: 1, elemen: "Teks Informasi", sub: "Ide Pokok Paragraf", type: "pg",
+        badgeColor: "from-amber-600 to-orange-500", icon: "🥥",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Ide pokok pada <strong>paragraf kedua</strong> teks di atas adalah...",
+        options: [
+          "Manfaat pohon kelapa di Kecamatan Bruno.",
+          "Langkah-langkah proses pembuatan gula semut.",
+          "Perbedaan gula semut dengan gula merah cetak.",
+          "Pemasaran gula semut hingga ke luar negeri."
+        ],
+        answer: 1,
+        explanation: "Paragraf kedua menjelaskan tahapan pembuatan gula semut mulai dari menyadap nira, menyaring, merebus, hingga menggosoknya menjadi serbuk."
+      },
+      {
+        id: 2, elemen: "Teks Informasi", sub: "Informasi Tersurat", type: "pg",
+        badgeColor: "from-amber-600 to-orange-500", icon: "🥥",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Alat tradisional yang digunakan untuk menggosok gula yang sudah mengental hingga menjadi serbuk kering adalah...",
+        options: ["Sendok besi", "Batok kelapa", "Kain saring", "Tungku kayu"],
+        answer: 1,
+        explanation: "Pada kalimat terakhir paragraf kedua disebutkan: 'gula digosok menggunakan batok kelapa sampai menjadi serbuk kering'."
+      },
+      {
+        id: 3, elemen: "Teks Informasi", sub: "Makna Kosakata", type: "pg",
+        badgeColor: "from-amber-600 to-orange-500", icon: "📖",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Makna kata <strong>penderes</strong> pada paragraf kedua teks tersebut adalah...",
+        options: [
+          "Orang yang menjual gula di pasar.",
+          "Orang yang menyadap nira dari pohon kelapa.",
+          "Orang yang mengemas gula semut.",
+          "Orang yang menanam bibit kelapa."
+        ],
+        answer: 1,
+        explanation: "Penderes adalah sebutan untuk orang yang pekerjaannya menyadap (mengambil) cairan nira dari bunga pohon kelapa atau aren."
+      },
+      {
+        id: 4, elemen: "Teks Informasi", sub: "Menilai Kesesuaian Informasi", type: "table",
+        badgeColor: "from-amber-600 to-orange-500", icon: "✅",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berdasarkan teks di atas!",
+        columns: ["Benar", "Salah"],
+        rows: [
+          "Gula semut memiliki bentuk serbuk halus berwarna cokelat keemasan.",
+          "Nira kelapa hanya bisa disadap pada malam hari.",
+          "Gula semut khas Bruno sudah ada yang diekspor ke luar negeri."
+        ],
+        answer: [0, 1, 0],
+        explanation: "Pernyataan 1 benar (par. 1). Pernyataan 2 salah karena nira disadap pagi dan sore hari. Pernyataan 3 benar (par. 3)."
+      },
+      {
+        id: 5, elemen: "Teks Informasi", sub: "Identifikasi Fakta (PGK)", type: "pgk",
+        badgeColor: "from-amber-600 to-orange-500", icon: "🥥",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Pilihlah keunggulan gula semut khas Bruno yang disebutkan dalam teks! (Jawaban benar lebih dari satu)",
+        options: [
+          "Memiliki aroma harum alami.",
+          "Lebih tahan lama saat disimpan.",
+          "Membantu meningkatkan perekonomian keluarga di desa.",
+          "Tidak membutuhkan air dalam proses penyadapannya."
+        ],
+        answer: [0, 1, 2],
+        explanation: "Paragraf ketiga menyebutkan gula semut memiliki aroma harum alami, tahan lama, dan membantu perekonomian desa."
+      },
+      {
+        id: 6, elemen: "Teks Informasi", sub: "Kesimpulan Bacaan", type: "pg",
+        badgeColor: "from-amber-600 to-orange-500", icon: "💡",
+        stimulusTitle: STIMULUS.gula_semut.title,
+        stimulusHtml: STIMULUS.gula_semut.html,
+        text: "Kesimpulan yang tepat dari keseluruhan isi teks di atas adalah...",
+        options: [
+          "Gula merah cetak kini tidak lagi dibuat oleh warga desa.",
+          "Gula semut khas Bruno diolah dengan sabar dari nira kelapa dan bernilai ekonomi tinggi.",
+          "Menyadap nira kelapa adalah pekerjaan yang paling mudah di desa.",
+          "Semua pohon kelapa di Purworejo hanya digunakan untuk membuat gula semut."
+        ],
+        answer: 1,
+        explanation: "Teks membahas pengolahan gula semut secara sabar dan manfaat ekonominya bagi masyarakat desa."
+      },
+
+      // ---------------- STIMULUS 2: CERITA FIKSI (7 - 13) ----------------
+      {
+        id: 7, elemen: "Teks Fiksi", sub: "Latar Cerita", type: "pg",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "📚",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Latar waktu dan tempat terjadinya peristiwa awal dalam cerita tersebut adalah...",
+        options: [
+          "Pagi hari di ruang kelas SDN 1 Cepedak.",
+          "Sore hari saat hujan rintik di Taman Baca Desa Cepedak.",
+          "Siang hari di lapangan dekat rumah Dito.",
+          "Malam hari di perpustakaan sekolah."
+        ],
+        answer: 1,
+        explanation: "Kalimat pertama berbunyi: 'Sore itu, hujan rintik-rintik mulai membasahi halaman Taman Baca Desa Cepedak'."
+      },
+      {
+        id: 8, elemen: "Teks Fiksi", sub: "Watak Tokoh", type: "pg",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "👧",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Berdasarkan sikapnya dalam cerita, sifat tokoh <strong>Laras</strong> adalah...",
+        options: ["Jujur dan peduli", "Pemarah dan egois", "Pemalas dan penakut", "Sombong dan ceroboh"],
+        answer: 0,
+        explanation: "Laras menolak usul Bagas menyimpan buku dan memikirkan perasaan pemilik yang mungkin sedang kebingungan."
+      },
+      {
+        id: 9, elemen: "Teks Fiksi", sub: "Konflik Cerita", type: "pg",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "❓",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Masalah (konflik) utama yang muncul pada awal cerita adalah...",
+        options: [
+          "Hujan deras membuat halaman taman baca kebanjiran.",
+          "Laras dan Bagas menemukan buku catatan tanpa nama pemilik.",
+          "Dito lupa membawa buku rangkuman saat lomba cerdas cermat.",
+          "Bu Rina marah karena rak buku belum dirapikan."
+        ],
+        answer: 1,
+        explanation: "Peristiwa dimulai ketika mereka menemukan buku catatan bersampul biru yang tidak ada nama pemiliknya."
+      },
+      {
+        id: 10, elemen: "Teks Fiksi", sub: "Amanat Cerita", type: "pg",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "✨",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Amanat (pesan moral) yang dapat kita teladani dari cerita tersebut adalah...",
+        options: [
+          "Sebaiknya kita tidak merapikan buku saat hujan turun.",
+          "Kita harus mengembalikan barang temuan kepada pemiliknya dengan jujur.",
+          "Jangan pernah membawa buku catatan ke taman baca.",
+          "Kita harus menyimpan semua barang yang tidak ada namanya."
+        ],
+        answer: 1,
+        explanation: "Pesan moral utama adalah pentingnya sikap jujur dengan mengembalikan barang milik orang lain."
+      },
+      {
+        id: 11, elemen: "Teks Fiksi", sub: "Evaluasi Tokoh & Peristiwa", type: "table",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "✅",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Tentukan <strong>Sesuai</strong> atau <strong>Tidak Sesuai</strong> untuk pernyataan berikut berdasarkan isi cerita!",
+        columns: ["Sesuai", "Tidak Sesuai"],
+        rows: [
+          "Bagas awalnya sempat mengusulkan agar buku itu disimpan saja.",
+          "Pemilik buku catatan bersampul biru adalah Bu Rina.",
+          "Dito merasa lega karena buku rangkumannya ditemukan kembali."
+        ],
+        answer: [0, 1, 0],
+        explanation: "Bu Rina adalah petugas taman baca, sedangkan pemilik buku catatan tersebut adalah Dito."
+      },
+      {
+        id: 12, elemen: "Teks Fiksi", sub: "Tindakan Penyelesaian", type: "pgk",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "📌",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Apa saja tindakan yang dilakukan Laras dan Bagas agar buku itu cepat kembali kepada pemiliknya? (Jawaban benar lebih dari satu)",
+        options: [
+          "Menitipkan buku kepada petugas taman baca (Bu Rina).",
+          "Menempelkan pengumuman kecil di papan informasi.",
+          "Mencoret-coret sampul buku agar mudah dikenali.",
+          "Mengantarnya langsung malam itu juga ke rumah Dito."
+        ],
+        answer: [0, 1],
+        explanation: "Mereka bersepakat menitipkan buku kepada Bu Rina dan menempelkan pengumuman kecil di papan informasi."
+      },
+      {
+        id: 13, elemen: "Teks Fiksi", sub: "Prediksi / Inferensi", type: "pg",
+        badgeColor: "from-indigo-700 to-blue-600", icon: "🔮",
+        stimulusTitle: STIMULUS.cerita_fiksi.title,
+        stimulusHtml: STIMULUS.cerita_fiksi.html,
+        text: "Apa yang kemungkinan terjadi apabila Laras mengikuti usul Bagas untuk menyimpan buku itu?",
+        options: [
+          "Dito akan kesulitan belajar untuk lomba cerdas cermat.",
+          "Bu Rina akan memberi mereka hadiah buku baru.",
+          "Dito tetap dapat mengikuti lomba dengan sangat tenang.",
+          "Taman baca akan ditutup oleh kepala desa."
+        ],
+        answer: 0,
+        explanation: "Buku itu berisi rangkuman materi lomba cerdas cermat Dito minggu depan, sehingga Dito pasti kesulitan belajar jika tidak ditemukan."
+      },
+
+      // ---------------- STIMULUS 3: INFOGRAFIS PILAH SAMPAH (14 - 18) ----------------
+      {
+        id: 14, elemen: "Infografis", sub: "Informasi Tersurat", type: "pg",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "♻️",
+        stimulusTitle: STIMULUS.infografis_sampah.title,
+        stimulusHtml: STIMULUS.infografis_sampah.html,
+        text: "Berdasarkan infografis di atas, tempat sampah berwarna <strong>hijau</strong> digunakan untuk membuang...",
+        options: ["Botol plastik bekas", "Kulit pisang dan daun kering", "Kaleng minuman", "Bungkus makanan ringan"],
+        answer: 1,
+        explanation: "Tempat sampah hijau adalah untuk sampah organik yang mudah membusuk seperti daun kering, sisa buah, dan kulit pisang."
+      },
+      {
+        id: 15, elemen: "Infografis", sub: "Tujuan Poster", type: "pg",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "🎯",
+        stimulusTitle: STIMULUS.infografis_sampah.title,
+        stimulusHtml: STIMULUS.infografis_sampah.html,
+        text: "Tujuan utama dibuatnya poster/infografis gerakan pilah sampah tersebut adalah...",
+        options: [
+          "Mengajak siswa membuang semua sampah ke satu tempat.",
+          "Mengedukasi siswa agar memilah sampah dan mengurangi sampah plastik.",
+          "Melarang siswa membawa bekal ke sekolah.",
+          "Mewajibkan siswa membeli botol minum baru setiap Jumat."
+        ],
+        answer: 1,
+        explanation: "Poster bertujuan mengedukasi pemilahan sampah organik/anorganik dan mengajak siswa membawa tumbler untuk mengurangi plastik."
+      },
+      {
+        id: 16, elemen: "Infografis", sub: "Klasifikasi Benda (PGK)", type: "pgk",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "🟡",
+        stimulusTitle: STIMULUS.infografis_sampah.title,
+        stimulusHtml: STIMULUS.infografis_sampah.html,
+        text: "Manakah sampah yang harus dimasukkan ke dalam <strong>tempat sampah kuning (anorganik)</strong>? (Jawaban benar lebih dari satu)",
+        options: ["Sedotan plastik", "Botol air mineral bekas", "Sisa nasi di kotak bekal", "Bungkus jajanan ringan"],
+        answer: [0, 1, 3],
+        explanation: "Sedotan, botol plastik, dan bungkus jajanan sulit terurai (anorganik). Sisa nasi termasuk sampah organik (hijau)."
+      },
+      {
+        id: 17, elemen: "Infografis", sub: "Evaluasi Pernyataan", type: "table",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "✅",
+        stimulusTitle: STIMULUS.infografis_sampah.title,
+        stimulusHtml: STIMULUS.infografis_sampah.html,
+        text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> mengenai aturan kebersihan pada infografis tersebut!",
+        columns: ["Benar", "Salah"],
+        rows: [
+          "Kegiatan Jumat Bersih dilaksanakan selama 30 menit.",
+          "Sampah organik dapat dimanfaatkan untuk membuat kerajinan botol.",
+          "Membawa tumbler sendiri membantu mengurangi sampah plastik."
+        ],
+        answer: [0, 1, 0],
+        explanation: "Jumat Bersih pukul 07.00–07.30 (30 menit) benar. Sampah organik dibuat kompos, bukan kerajinan botol."
+      },
+      {
+        id: 18, elemen: "Infografis", sub: "Makna Istilah", type: "pg",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "📘",
+        stimulusTitle: STIMULUS.infografis_sampah.title,
+        stimulusHtml: STIMULUS.infografis_sampah.html,
+        text: "Arti istilah <strong>daur ulang</strong> pada informasi tempat sampah kuning adalah...",
+        options: [
+          "Membakar sampah di halaman belakang.",
+          "Mengolah kembali sampah bekas menjadi barang yang berguna.",
+          "Menimbun sampah plastik di dalam tanah.",
+          "Menghanyutkan sampah ke sungai terdekat."
+        ],
+        answer: 1,
+        explanation: "Daur ulang adalah proses mengolah kembali bahan/sampah bekas menjadi produk baru yang bermanfaat."
+      },
+
+      // ---------------- STIMULUS 4: PUISI (19 - 22) ----------------
+      {
+        id: 19, elemen: "Puisi", sub: "Suasana Puisi", type: "pg",
+        badgeColor: "from-sky-600 to-indigo-500", icon: "🌧️",
+        stimulusTitle: STIMULUS.puisi_hujan.title,
+        stimulusHtml: STIMULUS.puisi_hujan.html,
+        text: "Suasana yang tergambar pada puisi <em>Hujan di Perbukitan Pagi</em> adalah...",
+        options: ["Menakutkan dan gelap", "Sejuk, damai, dan penuh syukur", "Ramai dan penuh kemarahan", "Sedih dan menyedihkan"],
+        answer: 1,
+        explanation: "Kata-kata 'menari riang', 'bernyanyi merdu', 'membawa sejuk', dan 'terima kasih hujan' menggambarkan suasana sejuk dan penuh syukur."
+      },
+      {
+        id: 20, elemen: "Puisi", sub: "Majas Personifikasi", type: "pg",
+        badgeColor: "from-sky-600 to-indigo-500", icon: "✍️",
+        stimulusTitle: STIMULUS.puisi_hujan.title,
+        stimulusHtml: STIMULUS.puisi_hujan.html,
+        text: "Larik puisi <em>'Sungai kecil bernyanyi merdu di lembah'</em> menggunakan majas personifikasi yang artinya...",
+        options: [
+          "Sungai kecil itu memiliki suara seperti penyanyi di panggung.",
+          "Suara aliran air sungai terdengar indah dan menenangkan.",
+          "Di tepi sungai sedang ada lomba menyanyi.",
+          "Air sungai sedang meluap dan mengalir sangat deras."
+        ],
+        answer: 1,
+        explanation: "Majas personifikasi mengumpamakan benda mati (sungai) seolah bernyanyi seperti manusia, maksudnya suara gemericik air terdengar indah."
+      },
+      {
+        id: 21, elemen: "Puisi", sub: "Amanat Puisi", type: "pg",
+        badgeColor: "from-sky-600 to-indigo-500", icon: "🌿",
+        stimulusTitle: STIMULUS.puisi_hujan.title,
+        stimulusHtml: STIMULUS.puisi_hujan.html,
+        text: "Berdasarkan bait kedua puisi tersebut, alasan penyair mengucapkan terima kasih kepada hujan adalah...",
+        options: [
+          "Karena hujan membuat genting rumah menjadi bersih.",
+          "Karena hujan menghidupkan sawah dan kebun semua warga.",
+          "Karena hujan membuat siswa tidak perlu berangkat sekolah.",
+          "Karena hujan menghilangkan semua daun bambu."
+        ],
+        answer: 1,
+        explanation: "Tersurat pada dua baris terakhir: 'Terima kasih hujan, anugerah Sang Pencipta / Menghidupkan sawah dan kebun kami semua'."
+      },
+      {
+        id: 22, elemen: "Puisi", sub: "Kosakata & Rima", type: "pgk",
+        badgeColor: "from-sky-600 to-indigo-500", icon: "🔍",
+        stimulusTitle: STIMULUS.puisi_hujan.title,
+        stimulusHtml: STIMULUS.puisi_hujan.html,
+        text: "Pilihlah pernyataan yang <strong>benar</strong> mengenai puisi di atas! (Jawaban benar lebih dari satu)",
+        options: [
+          "Puisi tersebut terdiri dari 2 bait.",
+          "Setiap bait terdiri dari 4 baris (larik).",
+          "Kata 'anugerah' memiliki arti karunia atau pemberian.",
+          "Puisi tersebut bercerita tentang musim kemarau panjang."
+        ],
+        answer: [0, 1, 2],
+        explanation: "Puisi memiliki 2 bait, masing-masing 4 baris, dan kata anugerah berarti karunia/pemberian dari Tuhan."
+      },
+
+      // ---------------- STIMULUS 5: TEKS PROSEDUR (23 - 25) ----------------
+      {
+        id: 23, elemen: "Teks Prosedur", sub: "Urutan Langkah", type: "pg",
+        badgeColor: "from-teal-600 to-emerald-600", icon: "🌱",
+        stimulusTitle: STIMULUS.prosedur_kompos.title,
+        stimulusHtml: STIMULUS.prosedur_kompos.html,
+        text: "Mengapa sampah organik perlu dicacah menjadi potongan kecil terlebih dahulu?",
+        options: [
+          "Agar warna kompos menjadi lebih terang.",
+          "Agar lebih cepat mengalami proses pembusukan.",
+          "Agar tidak menarik perhatian cacing tanah.",
+          "Agar dapat disimpan lebih dari satu tahun."
+        ],
+        answer: 1,
+        explanation: "Langkah nomor 2 menyebutkan: 'Cacah sampah organik menjadi potongan kecil agar lebih cepat membusuk'."
+      },
+      {
+        id: 24, elemen: "Teks Prosedur", sub: "Ciri Keberhasilan", type: "pg",
+        badgeColor: "from-teal-600 to-emerald-600", icon: "🧪",
+        stimulusTitle: STIMULUS.prosedur_kompos.title,
+        stimulusHtml: STIMULUS.prosedur_kompos.html,
+        text: "Tanda bahwa pupuk kompos sudah siap digunakan untuk tanaman adalah...",
+        options: [
+          "Berwarna hijau cerah dan berbau menyengat.",
+          "Berwarna hitam kecokelatan dan tidak berbau busuk.",
+          "Terasa sangat basah dan berair banyak.",
+          "Masih berbentuk daun kering utuh."
+        ],
+        answer: 1,
+        explanation: "Paragraf penutup menyatakan: 'Setelah berwarna hitam kecokelatan dan tidak berbau busuk, kompos siap digunakan'."
+      },
+      {
+        id: 25, elemen: "Teks Prosedur", sub: "Urutan Waktu", type: "pg",
+        badgeColor: "from-teal-600 to-emerald-600", icon: "⏱️",
+        stimulusTitle: STIMULUS.prosedur_kompos.title,
+        stimulusHtml: STIMULUS.prosedur_kompos.html,
+        text: "Berapa lama tumpukan kompos diaduk seminggu sekali hingga siap digunakan?",
+        options: ["1–2 hari", "1 minggu", "3–4 minggu", "3–4 bulan"],
+        answer: 2,
+        explanation: "Tersurat pada langkah nomor 5: 'aduk seminggu sekali selama 3–4 minggu'."
+      },
+
+      // ---------------- KEBAHASAAN & EJAAN (26 - 30) ----------------
+      {
+        id: 26, elemen: "Kebahasaan", sub: "Ejaan & Huruf Kapital", type: "pg",
+        badgeColor: "from-rose-600 to-pink-500", icon: "✏️",
+        stimulusTitle: "Penulisan Kalimat yang Tepat",
+        stimulusHtml: `<p class="text-sm text-slate-700">Dalam penulisan berita dan laporan sekolah, <strong>huruf kapital</strong> digunakan pada awal kalimat, nama orang, nama hari/bulan, serta nama geografis (desa, kecamatan, kabupaten).</p>`,
+        text: "Manakah penulisan kalimat berikut yang <strong>paling tepat</strong> sesuai ejaan bahasa Indonesia (EYD)?",
+        options: [
+          "Pada hari minggu, siswa sdn 1 cepedak berkunjung ke pasar bruno.",
+          "Pada hari Minggu, siswa SDN 1 Cepedak berkunjung ke Pasar Bruno.",
+          "pada hari Minggu, Siswa SDN 1 Cepedak berkunjung ke pasar Bruno.",
+          "Pada Hari minggu, siswa SDN 1 cepedak berkunjung ke Pasar Bruno."
+        ],
+        answer: 1,
+        explanation: "Huruf kapital wajib dipakai pada awal kalimat (Pada), nama hari (Minggu), nama sekolah (SDN 1 Cepedak), dan nama tempat (Pasar Bruno)."
+      },
+      {
+        id: 27, elemen: "Kebahasaan", sub: "Tanda Baca", type: "pg",
+        badgeColor: "from-rose-600 to-pink-500", icon: "❗",
+        stimulusTitle: "Penggunaan Tanda Baca",
+        stimulusHtml: `<p class="text-sm text-slate-700">Tanda baca koma (,) digunakan untuk memisahkan unsur dalam suatu pemerincian atau sebelum kata penghubung tertentu.</p>`,
+        text: "Penulisan kalimat pemerincian yang <strong>benar</strong> adalah...",
+        options: [
+          "Ibu membeli gula pasir beras dan cabai merah di warung.",
+          "Ibu membeli gula pasir, beras, dan cabai merah di warung.",
+          "Ibu membeli, gula pasir beras dan cabai merah di warung.",
+          "Ibu membeli gula pasir beras, dan cabai merah, di warung."
+        ],
+        answer: 1,
+        explanation: "Koma diletakkan di antara unsur-unsur pemerincian (gula pasir, beras, dan cabai merah)."
+      },
+      {
+        id: 28, elemen: "Kebahasaan", sub: "Sinonim & Antonim", type: "pg",
+        badgeColor: "from-rose-600 to-pink-500", icon: "🔄",
+        stimulusTitle: "Persamaan dan Lawan Kata",
+        stimulusHtml: `<p class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-sm text-slate-800">"Siswa kelas 6 sangat <strong>rajin</strong> berlatih soal sehingga mereka siap menghadapi ujian."</p>`,
+        text: "Antonim (lawan kata) dari kata yang dicetak tebal pada kalimat tersebut adalah...",
+        options: ["Tekun", "Giat", "Malas", "Pandai"],
+        answer: 2,
+        explanation: "Lawan kata (antonim) dari rajin adalah malas. Sedangkan tekun dan giat adalah sinonim (persamaan kata)."
+      },
+      {
+        id: 29, elemen: "Kebahasaan", sub: "Kalimat Efektif", type: "pg",
+        badgeColor: "from-rose-600 to-pink-500", icon: "📝",
+        stimulusTitle: "Memperbaiki Kalimat Efektif",
+        stimulusHtml: `<p class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-sm text-slate-800">"Para siswa-siswa sekalian diharapkan segera masuk ke dalam ruang kelas."</p>`,
+        text: "Perbaikan kalimat di atas agar menjadi <strong>kalimat efektif</strong> adalah...",
+        options: [
+          "Para siswa-siswa diharapkan segera masuk ke ruang kelas.",
+          "Semua siswa diharapkan segera masuk ke ruang kelas.",
+          "Para semua siswa-siswa masuk ke dalam ruang kelas.",
+          "Siswa-siswa sekalian semua masuk ke ruang kelas."
+        ],
+        answer: 1,
+        explanation: "Kata 'para', pengulangan 'siswa-siswa', dan 'sekalian' bermakna jamak sehingga mubazir. Cukup gunakan 'Semua siswa'."
+      },
+      {
+        id: 30, elemen: "Kebahasaan", sub: "Makna Ungkapan / Idiom", type: "table",
+        badgeColor: "from-rose-600 to-pink-500", icon: "💬",
+        stimulusTitle: "Ungkapan dalam Bahasa Indonesia",
+        stimulusHtml: `<p class="text-sm text-slate-700">Ungkapan adalah gabungan kata yang memiliki makna khusus (bukan makna sebenarnya).</p>`,
+        text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> arti dari ungkapan berikut ini!",
+        columns: ["Benar", "Salah"],
+        rows: [
+          "<strong>Buah tangan</strong> artinya oleh-oleh yang dibawa setelah bepergian.",
+          "<strong>Ringan tangan</strong> artinya anak yang suka memukul teman.",
+          "<strong>Rendah hati</strong> artinya tidak sombong dan suka menghargai orang lain."
+        ],
+        answer: [0, 1, 0],
+        explanation: "Buah tangan = oleh-oleh (benar). Ringan tangan artinya suka menolong/rajin bekerja (bukan suka memukul). Rendah hati = tidak sombong (benar)."
+      }
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flagged = {};
+    let timeLeft = 75 * 60;
+    let timerInterval = null;
+    let fontSize = 'md';
+    let studentName = 'Peserta Ujian';
+    let studentClass = 'Kelas 5';
+    let studentAbsen = '-';
+
+    function startExam() {
+      studentName = document.getElementById('student-name').value.trim() || 'Peserta Ujian';
+      studentClass = document.getElementById('student-class').value;
+      studentAbsen = document.getElementById('student-absen').value.trim() || '-';
+      document.getElementById('participant-badge').textContent = `${studentName} (${studentClass} • No. ${studentAbsen})`;
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      currentIndex = 0;
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          confirmFinishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+      const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${h}:${m}:${s}`;
+    }
+
+    function setFontSize(size) {
+      fontSize = size;
+      const stim = document.getElementById('stimulus-panel');
+      const ques = document.getElementById('question-panel');
+      ['font-sm', 'font-md', 'font-lg'].forEach(c => { stim.classList.remove(c); ques.classList.remove(c); });
+      stim.classList.add(`font-${size}`);
+      ques.classList.add(`font-${size}`);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-btn-${s}`);
+        btn.className = s === size
+          ? `px-1.5 py-0.5 rounded font-bold bg-blue-100 text-[#1b4f9c] ${s==='sm'?'text-xs':s==='md'?'text-sm':'text-base'}`
+          : `px-1.5 py-0.5 rounded font-bold hover:bg-slate-100 ${s==='sm'?'text-xs':s==='md'?'text-sm':'text-base'}`;
+      });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      document.getElementById('current-q-num').textContent = q.id;
+      document.getElementById('flag-checkbox').checked = !!flagged[q.id];
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      const nextBtnText = document.getElementById('next-btn-text');
+      const nextBtn = document.getElementById('next-btn');
+      if (currentIndex === QUESTIONS.length - 1) {
+        nextBtnText.textContent = "Selesai & Lihat Nilai";
+        nextBtn.className = "flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm pill-shadow flex items-center justify-center gap-2 transition";
+      } else {
+        nextBtnText.textContent = "Soal berikutnya";
+        nextBtn.className = "flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm pill-shadow flex items-center justify-center gap-2 transition";
+      }
+
+      const stimPanel = document.getElementById('stimulus-panel');
+      stimPanel.innerHTML = `
+        <div class="rounded-xl bg-gradient-to-r ${q.badgeColor} text-white p-3.5 sm:p-4 mb-3 shadow-sm flex items-center gap-3.5">
+          <div class="text-3xl bg-white/20 rounded-xl w-12 h-12 flex items-center justify-center flex-shrink-0">${q.icon}</div>
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold bg-white/20 px-2 py-0.5 rounded-full mb-1">${q.elemen} • ${q.sub}</span>
+            <h3 class="font-extrabold text-base sm:text-lg leading-tight">${q.stimulusTitle}</h3>
+          </div>
+        </div>
+        <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4 sm:p-5 text-slate-800">${q.stimulusHtml}</div>
+      `;
+      stimPanel.scrollTop = 0;
+
+      const qPanel = document.getElementById('question-panel');
+      let optionsHtml = '';
+      const saved = userAnswers[q.id];
+      if (q.type === 'pg') {
+        optionsHtml = `<div class="space-y-2.5 mt-4">` + q.options.map((opt, idx) => {
+          const checked = saved === idx ? 'checked' : '';
+          const letter = String.fromCharCode(65 + idx);
+          return `
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? 'border-[#1b4f9c] bg-blue-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'} cursor-pointer transition">
+              <input type="radio" name="q_${q.id}" value="${idx}" ${checked} onchange="selectPG(${q.id}, ${idx})" class="mt-0.5 flex-shrink-0" />
+              <span class="text-slate-800"><strong class="mr-1 text-[#1b4f9c]">${letter}.</strong> ${opt}</span>
+            </label>`;
+        }).join('') + `</div>`;
+      } else if (q.type === 'pgk') {
+        const arr = Array.isArray(saved) ? saved : [];
+        optionsHtml = `<p class="text-xs sm:text-sm font-semibold text-blue-700 mt-1 mb-3">Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.</p><div class="space-y-2.5">` +
+          q.options.map((opt, idx) => {
+            const checked = arr.includes(idx) ? 'checked' : '';
+            return `
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? 'border-[#1b4f9c] bg-blue-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'} cursor-pointer transition">
+                <input type="checkbox" value="${idx}" ${checked} onchange="togglePGK(${q.id}, ${idx})" class="mt-0.5 flex-shrink-0 rounded" />
+                <span class="text-slate-800">${opt}</span>
+              </label>`;
+          }).join('') + `</div>`;
+      } else if (q.type === 'table') {
+        const arr = Array.isArray(saved) ? saved : [null, null, null];
+        optionsHtml = `
+          <div class="mt-4 overflow-x-auto rounded-xl border border-slate-300 bg-white shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 border-b border-slate-300">
+                  <th class="p-3 font-bold">Pernyataan</th>
+                  <th class="p-3 font-bold text-center w-24 border-l border-slate-200">${q.columns[0]}</th>
+                  <th class="p-3 font-bold text-center w-24 border-l border-slate-200">${q.columns[1]}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${q.rows.map((row, rIdx) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 text-slate-800">${row}</td>
+                    <td class="p-3 text-center border-l border-slate-200">
+                      <input type="radio" name="q_${q.id}_r_${rIdx}" value="0" ${arr[rIdx] === 0 ? 'checked' : ''} onchange="selectTable(${q.id}, ${rIdx}, 0)" />
+                    </td>
+                    <td class="p-3 text-center border-l border-slate-200">
+                      <input type="radio" name="q_${q.id}_r_${rIdx}" value="1" ${arr[rIdx] === 1 ? 'checked' : ''} onchange="selectTable(${q.id}, ${rIdx}, 1)" />
+                    </td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+      qPanel.innerHTML = `<div class="font-semibold text-slate-900 leading-relaxed">${q.text}</div>${optionsHtml}`;
+      qPanel.scrollTop = 0;
+    }
+
+    function selectPG(qId, idx) { userAnswers[qId] = idx; renderQuestion(); }
+    function togglePGK(qId, idx) {
+      const cur = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : [];
+      const pos = cur.indexOf(idx);
+      if (pos >= 0) cur.splice(pos, 1); else cur.push(idx);
+      cur.sort((a, b) => a - b);
+      if (cur.length > 0) userAnswers[qId] = cur; else delete userAnswers[qId];
+      renderQuestion();
+    }
+    function selectTable(qId, rIdx, val) {
+      const cur = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : [null, null, null];
+      cur[rIdx] = val; userAnswers[qId] = cur;
+    }
+    function toggleFlag() { flagged[QUESTIONS[currentIndex].id] = document.getElementById('flag-checkbox').checked; }
+    function isAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (ans === undefined || ans === null) return false;
+      if (q.type === 'pg') return typeof ans === 'number';
+      if (q.type === 'pgk') return Array.isArray(ans) && ans.length > 0;
+      if (q.type === 'table') return Array.isArray(ans) && ans.every(v => v === 0 || v === 1);
+      return false;
+    }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+    function nextQuestion() { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else openFinishModal(); }
+    function jumpToQuestion(idx) { currentIndex = idx; closeQuestionList(); renderQuestion(); }
+
+    function openQuestionList() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = QUESTIONS.map((q, idx) => {
+        let style = "bg-white text-slate-700 border-2 border-slate-300 hover:border-[#1b4f9c]";
+        if (flagged[q.id]) style = "bg-amber-400 text-slate-900 border-2 border-amber-500 font-extrabold";
+        else if (isAnswered(q)) style = "bg-slate-900 text-white border-2 border-slate-900 font-bold";
+        if (idx === currentIndex) style += " ring-2 ring-blue-500 ring-offset-1";
+        return `<button onclick="jumpToQuestion(${idx})" class="h-10 rounded-lg text-sm transition ${style}">${q.id}</button>`;
+      }).join('');
+      document.getElementById('question-list-modal').classList.remove('hidden');
+    }
+    function closeQuestionList() { document.getElementById('question-list-modal').classList.add('hidden'); }
+    function openInfoModal() { document.getElementById('info-modal').classList.remove('hidden'); }
+    function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
+    function openFinishModal() {
+      const count = QUESTIONS.filter(isAnswered).length;
+      const left = QUESTIONS.length - count;
+      document.getElementById('finish-modal-msg').innerHTML = left > 0
+        ? `Anda sudah menjawab <strong>${count} dari 30 soal</strong>. Masih ada <strong>${left} soal</strong> belum lengkap. Yakin ingin mengakhiri simulasi?`
+        : `Hebat! Semua <strong>30 soal</strong> sudah terjawab lengkap. Yakin ingin mengakhiri simulasi dan melihat nilai?`;
+      document.getElementById('finish-modal').classList.remove('hidden');
+    }
+    function closeFinishModal() { document.getElementById('finish-modal').classList.add('hidden'); }
+
+    function checkCorrect(q) {
+      const ans = userAnswers[q.id];
+      if (!isAnswered(q)) return false;
+      if (q.type === 'pg') return ans === q.answer;
+      if (q.type === 'pgk') return ans.length === q.answer.length && q.answer.every((v, i) => v === ans[i]);
+      if (q.type === 'table') return q.answer.every((v, i) => v === ans[i]);
+      return false;
+    }
+    function formatKey(q) {
+      if (q.type === 'pg') return `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+      if (q.type === 'pgk') return q.answer.map(i => q.options[i]).join(' | ');
+      if (q.type === 'table') return q.answer.map(v => q.columns[v]).join(', ');
+      return '';
+    }
+
+    function kirimNilaiKeSheets(skor, benar, salah) {
+      const statusEl = document.getElementById('status-kirim');
+      const payload = { nama: studentName, kelas: studentClass, absen: studentAbsen, mapel: MAPEL_SOAL, paket: PAKET_SOAL, skor, benar, salah };
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.className = "mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-emerald-50 border-emerald-200 text-emerald-700";
+        statusEl.innerText = "✅ Nilai berhasil terkirim otomatis ke rekap guru (Google Sheets).";
+      })
+      .catch(() => {
+        statusEl.className = "mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center bg-rose-50 border-rose-200 text-rose-700";
+        statusEl.innerText = "⚠️ Gagal mengirim otomatis. Silakan screenshot nilai ini untuk diberikan ke guru.";
+      });
+    }
+
+    function confirmFinishExam() {
+      clearInterval(timerInterval);
+      closeFinishModal();
+      let correctCount = 0;
+      const reviewHtml = QUESTIONS.map(q => {
+        const ok = checkCorrect(q);
+        if (ok) correctCount++;
+        const badge = ok
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✓ Benar</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">✗ Salah / Kosong</span>`;
+        return `
+          <div class="p-4 rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="font-bold text-slate-800 text-sm">Soal Nomor ${q.id} <span class="text-xs font-normal text-slate-500">(${q.elemen} • ${q.sub})</span></span>
+              ${badge}
+            </div>
+            <p class="text-sm text-slate-800 mb-2">${q.text}</p>
+            <p class="text-xs text-[#1b4f9c] font-semibold">Kunci Jawaban: <span class="text-slate-900">${formatKey(q)}</span></p>
+            <p class="text-xs text-slate-600 mt-1"><strong>Pembahasan:</strong> ${q.explanation}</p>
+          </div>`;
+      }).join('');
+      const wrongCount = QUESTIONS.length - correctCount;
+      const score = Math.round((correctCount / QUESTIONS.length) * 100);
+      document.getElementById('result-student-info').textContent = `${studentName} (${studentClass} • No. ${studentAbsen}) • SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo`;
+      document.getElementById('score-final').textContent = score;
+      document.getElementById('score-correct').textContent = correctCount;
+      document.getElementById('score-wrong').textContent = wrongCount;
+      document.getElementById('review-container').innerHTML = reviewHtml;
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      kirimNilaiKeSheets(score, correctCount, wrongCount);
+    }
+
+    function restartExam() {
+      userAnswers = {}; flagged = {}; timeLeft = 75 * 60; currentIndex = 0;
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function unduhSertifikat() {
+      const template = new Image();
+      template.src = 'images/sertifikat_bg.png';
+      template.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = template.naturalWidth || 1600;
+        canvas.height = template.naturalHeight || 1131;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.drawImage(template, 0, 0, W, H);
+        const skor = parseInt(document.getElementById('score-final').textContent) || 0;
+        const benar = document.getElementById('score-correct').textContent;
+        const salah = document.getElementById('score-wrong').textContent;
+        let predikat = "Terus Berlatih";
+        if (skor >= 90) predikat = "Sangat Baik (Istimewa)";
+        else if (skor >= 80) predikat = "Baik Sekali";
+        else if (skor >= 70) predikat = "Baik";
+        else if (skor >= 60) predikat = "Cukup";
+        ctx.textAlign = 'center';
+        const displayNama = (studentName || 'PESERTA UJIAN').toUpperCase();
+        ctx.fillStyle = '#0f2957';
+        ctx.font = displayNama.length > 24 ? 'bold 36px Georgia, serif' : 'bold 44px Georgia, serif';
+        ctx.fillText(displayNama, W * 0.495, H * 0.450);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 22px Inter, Arial, sans-serif';
+        ctx.fillText(`${studentClass} • Absen: ${studentAbsen}`, W * 0.255, H * 0.612);
+        ctx.font = 'bold 20px Inter, Arial, sans-serif';
+        ctx.fillText(`${MAPEL_SOAL} — ${PAKET_SOAL}`, W * 0.545, H * 0.612);
+        ctx.fillStyle = '#0f2957';
+        ctx.font = 'bold 68px Georgia, serif';
+        ctx.fillText(`${skor}`, W * 0.810, H * 0.640);
+        ctx.fillStyle = '#92400e';
+        ctx.font = 'bold 12px Inter, Arial, sans-serif';
+        ctx.fillText('NILAI AKHIR', W * 0.810, H * 0.680);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 22px Inter, Arial, sans-serif';
+        ctx.fillText(`${predikat}   |   Benar: ${benar}   •   Salah: ${salah}`, W * 0.435, H * 0.710);
+        const tanggal = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        ctx.font = 'bold 18px Inter, Arial, sans-serif';
+        ctx.fillText(tanggal, W * 0.490, H * 0.805);
+        const link = document.createElement('a');
+        const namaFile = (studentName || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
+        link.download = `Sertifikat_TKA_${MAPEL_SOAL}_${namaFile}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      template.onerror = () => alert('File images/sertifikat_bg.png belum ditemukan di folder images.');
+    }
+  </script>
+</body>
+</html>
