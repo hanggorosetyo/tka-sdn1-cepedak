@@ -270,6 +270,10 @@
             class="px-6 py-2.5 rounded-full bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
             🖨 Cetak Hasil
           </button>
+          <button onclick="unduhSertifikat()"
+            class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center gap-1.5">
+            🏅 Unduh Sertifikat
+          </button>
         </div>
       </div>
     </div>
@@ -1377,6 +1381,121 @@
         statusEl.innerText = "⏳ Sedang mengirim nilai otomatis ke rekap guru...";
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // FITUR UNDUH SERTIFIKAT (PNG OTOMATIS VIA CANVAS)
+    // =========================================================================
+    function unduhSertifikat() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 850;
+      const ctx = canvas.getContext('2d');
+
+      const skor = parseInt(document.getElementById('score-final').textContent) || 0;
+      const benar = document.getElementById('score-correct').textContent;
+      const salah = document.getElementById('score-wrong').textContent;
+
+      // Predikat otomatis
+      let predikat = "Terus Berlatih";
+      if (skor >= 90) predikat = "Sangat Baik (Istimewa)";
+      else if (skor >= 75) predikat = "Baik";
+      else if (skor >= 60) predikat = "Cukup";
+
+      // Latar belakang putih bersih
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Bingkai luar biru tua & bingkai dalam emas
+      ctx.strokeStyle = '#1b4f9c';
+      ctx.lineWidth = 24;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+      // Aksen header atas
+      ctx.fillStyle = '#1b4f9c';
+      ctx.fillRect(60, 60, canvas.width - 120, 120);
+
+      // Teks Header
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 26px Inter, Arial, sans-serif';
+      ctx.fillText('SDN 1 CEPEDAK • KEC. BRUNO • KAB. PURWOREJO', canvas.width / 2, 112);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px Inter, Arial, sans-serif';
+      ctx.fillText('SERTIFIKAT PENGHARGAAN', canvas.width / 2, 158);
+
+      // Isi Sertifikat
+      ctx.fillStyle = '#475569';
+      ctx.font = '24px Inter, Arial, sans-serif';
+      ctx.fillText('Diberikan kepada:', canvas.width / 2, 245);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 52px Inter, Arial, sans-serif';
+      ctx.fillText(studentName.toUpperCase(), canvas.width / 2, 315);
+
+      // Garis bawah nama
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(260, 335);
+      ctx.lineTo(940, 335);
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 24px Inter, Arial, sans-serif';
+      ctx.fillText(`${studentClass}  •  No. Absen: ${studentAbsen}`, canvas.width / 2, 378);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '22px Inter, Arial, sans-serif';
+      ctx.fillText(`Telah menyelesaikan Simulasi TKA ${MAPEL_SOAL} (${PAKET_SOAL})`, canvas.width / 2, 438);
+      ctx.fillText('dengan hasil sebagai berikut:', canvas.width / 2, 472);
+
+      // Kotak Nilai Akhir
+      ctx.fillStyle = '#eff6ff';
+      ctx.strokeStyle = '#1b4f9c';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(350, 500, 500, 140, 16);
+      } else {
+        ctx.rect(350, 500, 500, 140);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1b4f9c';
+      ctx.font = 'bold 64px Inter, Arial, sans-serif';
+      ctx.fillText(`NILAI: ${skor}`, canvas.width / 2, 572);
+
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 22px Inter, Arial, sans-serif';
+      ctx.fillText(`Predikat: ${predikat}  |  Benar: ${benar}  •  Salah: ${salah}`, canvas.width / 2, 616);
+
+      // Tanggal & Tanda Tangan
+      const tanggal = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '20px Inter, Arial, sans-serif';
+      ctx.fillText(`Bruno, ${tanggal}`, 900, 705);
+      ctx.fillText('Guru Kelas / Pengawas TKA', 900, 735);
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('( _______________________ )', 900, 795);
+
+      // Unduh otomatis sebagai PNG
+      const link = document.createElement('a');
+      const namaFile = studentName.replace(/[^a-zA-Z0-9]/g, '_');
+      link.download = `Sertifikat_TKA_${MAPEL_SOAL.replace(/\s+/g, '_')}_${namaFile}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     }
   </script>
 </body>
