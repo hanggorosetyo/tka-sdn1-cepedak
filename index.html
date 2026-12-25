@@ -75,12 +75,6 @@
       </div>
       <!-- Kanan: Info Peserta & Tombol Atur Gambar -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openImageManager()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Muat atau Ganti Gambar Ilustrasi Teks 1-10">
-          <svg class="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span class="hidden sm:inline">Atur Gambar</span>
-        </button>
         <div class="hidden md:flex items-center gap-2.5 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="participant-badge" class="font-semibold">Peserta Ujian</span>
@@ -349,37 +343,6 @@
             Ya, Lihat Nilai
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PENGATURAN GAMBAR (KHUSUS GURU) -->
-  <div id="image-manager-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="bg-[#1b4f9c] text-white px-5 py-3.5 flex items-center justify-between flex-shrink-0">
-        <div>
-          <h3 class="font-bold text-base">Pengaturan Gambar Ilustrasi (Teks 1–10)</h3>
-          <p class="text-[11px] text-blue-100">Panduan pemetaan file gambar untuk setiap bacaan</p>
-        </div>
-        <button onclick="closeImageManager()" class="text-white/80 hover:text-white text-2xl font-bold leading-none">&times;</button>
-      </div>
-      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4">
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
-          <div class="font-bold text-[#1b4f9c]">Cara Menampilkan Gambar:</div>
-          <p>1. <strong>Otomatis (Offline Folder):</strong> Buat folder bernama <code>images</code> di lokasi yang sama dengan file <code>index.html</code>, lalu simpan gambar dengan nama <code>teks1.jpeg</code> sampai <code>teks10.jpeg</code>.</p>
-          <p>2. <strong>Muat Langsung (Dari Komputer/HP):</strong> Klik tombol <strong>"Pilih / Ganti Gambar"</strong> pada masing-masing baris di bawah. Gambar akan langsung tampil otomatis di panel bacaan (tersimpan sementara di browser).</p>
-        </div>
-        <div id="image-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Daftar pemetaan Teks 1-10 diisi oleh JS -->
-        </div>
-      </div>
-      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-        <button onclick="resetAllImages()" class="px-3.5 py-1.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
-          Reset Semua Gambar
-        </button>
-        <button onclick="closeImageManager()" class="px-5 py-2 rounded-xl bg-[#1b4f9c] hover:bg-[#153e7b] text-white font-bold text-xs shadow transition">
-          Selesai &amp; Terapkan
-        </button>
       </div>
     </div>
   </div>
@@ -902,31 +865,9 @@
     let studentName = 'Peserta Ujian';
     let studentClass = 'Kelas 5';
     let studentAbsen = '-';
-    let customImages = {}; // Menyimpan data URL gambar yang diunggah guru { [passageId]: dataUrl }
-
-    // Pemetaan panduan file gambar default
-    const IMAGE_MAP = [
-      { id: 1, file: "images/teks1.jpeg", label: "Mata Air di Bukit Cepedak" },
-      { id: 2, file: "images/teks2.jpeg", label: "Kambing PE Purworejo" },
-      { id: 3, file: "images/teks3.jpeg", label: "Payung Daun Pisang" },
-      { id: 4, file: "images/teks4.jpeg", label: "Menanam Seribu Bibit Pohon" },
-      { id: 5, file: "images/teks5.jpeg", label: "Gula Semut" },
-      { id: 6, file: "images/teks6.jpeg", label: "Monyet Kecil dan Jembatan Bambu" },
-      { id: 7, file: "images/teks7.jpeg", label: "Menjaga Kelestarian Mata Air" },
-      { id: 8, file: "images/teks8.jpeg", label: "Pentas Seni Tari Dolalak" },
-      { id: 9, file: "images/teks9.jpeg", label: "Perpustakaan Satu Minggu Satu Buku" },
-      { id: 10, file: "images/teks10.jpeg", label: "Curug Gunung Putri Bruno" }
-    ];
-
     function getPassageImageSrc(passageId) {
-      return customImages[passageId] || `images/teks${passageId}.jpeg`;
+      return `images/teks${passageId}.jpeg`;
     }
-
-    // Muat gambar dari localStorage jika pernah diunggah sebelumnya
-    try {
-      const savedImgs = localStorage.getItem('tka_cepedak_images');
-      if (savedImgs) customImages = JSON.parse(savedImgs);
-    } catch (e) {}
 
     // Mulai Ujian
     function startExam() {
@@ -1026,25 +967,14 @@
 
       // Area Ilustrasi Gambar tepat di bawah judul teks (gaya Pusmendik/ANBK)
       const imageHtml = `
-        <div class="mb-3 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs relative group">
+        <div class="mb-3 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs">
           <img
             id="passage-img-${q.passageId}"
             src="${imgSrc}"
             alt="Ilustrasi ${p.title}"
             class="w-full max-h-60 sm:max-h-72 object-cover block"
-            onerror="this.style.display='none'; document.getElementById('img-fallback-${q.passageId}').classList.remove('hidden');"
+            onerror="this.parentElement.style.display='none';"
           />
-          <div id="img-fallback-${q.passageId}" class="hidden p-4 text-center bg-slate-100/80 border-dashed border-2 border-slate-300 m-2 rounded-lg">
-            <p class="text-xs text-slate-600 mb-2">
-              Ilustrasi <strong>${p.title}</strong> (<code>images/teks${q.passageId}.jpeg</code>) belum dimuat.
-            </p>
-            <button onclick="openImageManager()" class="px-3 py-1.5 rounded-lg bg-[#1b4f9c] hover:bg-[#153e7b] text-white text-xs font-semibold shadow-sm transition">
-              Muat / Ganti Gambar
-            </button>
-          </div>
-          <button onclick="openImageManager()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition">
-            Ganti Gambar
-          </button>
         </div>
       `;
 
@@ -1195,71 +1125,6 @@
     function closeQuestionList() { document.getElementById('question-list-modal').classList.add('hidden'); }
     function openInfoModal() { document.getElementById('info-modal').classList.remove('hidden'); }
     function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
-
-    // Modal Pengaturan Gambar (Khusus Guru)
-    function openImageManager() {
-      renderImageManagerList();
-      document.getElementById('image-manager-modal').classList.remove('hidden');
-    }
-    function closeImageManager() {
-      document.getElementById('image-manager-modal').classList.add('hidden');
-      if (!document.getElementById('exam-screen').classList.contains('hidden')) {
-        renderQuestion();
-      }
-    }
-    function renderImageManagerList() {
-      const container = document.getElementById('image-manager-list');
-      container.innerHTML = IMAGE_MAP.map(item => {
-        const hasCustom = !!customImages[item.id];
-        const previewSrc = getPassageImageSrc(item.id);
-        return `
-          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60 flex items-center gap-3">
-            <div class="w-16 h-16 rounded-lg bg-slate-200 overflow-hidden flex-shrink-0 border border-slate-300 flex items-center justify-center relative">
-              <img src="${previewSrc}" alt="Teks ${item.id}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-              <span class="hidden text-lg text-slate-400">🖼️</span>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="text-xs font-bold text-slate-800 truncate">Teks ${item.id}: ${item.label}</div>
-              <div class="text-[10px] text-slate-500 font-mono truncate">${item.file} ${hasCustom ? '<span class="text-emerald-600 font-sans font-semibold">(Terpasang)</span>' : ''}</div>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <label class="cursor-pointer px-2.5 py-1 rounded-md bg-[#1b4f9c] hover:bg-[#153e7b] text-white text-[11px] font-semibold transition">
-                  Pilih / Ganti
-                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, ${item.id})" />
-                </label>
-                ${hasCustom ? `<button onclick="removeCustomImage(${item.id})" class="px-2 py-1 rounded-md bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-semibold transition">Hapus</button>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-    function handleImageUpload(event, passageId) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        customImages[passageId] = e.target.result;
-        try {
-          localStorage.setItem('tka_cepedak_images', JSON.stringify(customImages));
-        } catch (err) {}
-        renderImageManagerList();
-      };
-      reader.readAsDataURL(file);
-    }
-    function removeCustomImage(passageId) {
-      delete customImages[passageId];
-      try {
-        localStorage.setItem('tka_cepedak_images', JSON.stringify(customImages));
-      } catch (err) {}
-      renderImageManagerList();
-    }
-    function resetAllImages() {
-      customImages = {};
-      try {
-        localStorage.removeItem('tka_cepedak_images');
-      } catch (err) {}
-      renderImageManagerList();
-    }
 
     // Modal Selesai
     function openFinishModal() {
