@@ -198,15 +198,15 @@
       </div>
 
       <!-- Area Split Screen (Kiri: Teks Stimulus, Kanan: Pertanyaan) -->
-      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 min-h-[460px] lg:max-h-[calc(100vh-230px)]">
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 min-h-[460px] lg:h-[calc(100vh-230px)] lg:overflow-hidden">
 
         <!-- Panel Kiri: Bacaan / Stimulus -->
-        <div id="stimulus-panel" class="p-4 sm:p-6 overflow-y-auto custom-scroll bg-white font-md">
+        <div id="stimulus-panel" class="p-4 sm:p-6 min-h-0 lg:h-full overflow-y-auto custom-scroll bg-white font-md">
           <!-- Diisi secara dinamis oleh JS -->
         </div>
 
         <!-- Panel Kanan: Area Pertanyaan & Opsi -->
-        <div id="question-panel" class="p-4 sm:p-6 overflow-y-auto custom-scroll bg-slate-50/40 font-md">
+        <div id="question-panel" class="p-4 sm:p-6 min-h-0 lg:h-full overflow-y-auto custom-scroll bg-slate-50/40 font-md">
           <!-- Diisi secara dinamis oleh JS -->
         </div>
       </div>
