@@ -74,7 +74,7 @@
           Aplikasi CBT Sekolah
         </span>
         <h2 class="text-xl sm:text-2xl font-extrabold">Simulasi TKA Matematika</h2>
-        <p class="text-blue-100 text-sm mt-1">Paket 1 • SDN 1 Cepedak • Kec. Bruno, Kab. Purworejo</p>
+        <p class="text-blue-100 text-sm mt-1">Paket 1 (Edisi Stimulus Literasi-Numerasi) • SDN 1 Cepedak</p>
       </div>
       <div class="p-6 space-y-5">
         <div class="grid grid-cols-3 gap-3 text-center">
@@ -116,10 +116,10 @@
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5">
-          <div class="font-bold text-slate-800">Cakupan Materi (Sesuai Matriks TKA):</div>
-          <p>• <strong>Bilangan:</strong> Pecahan, desimal, persen, operasi hitung, KPK &amp; FPB.</p>
-          <p>• <strong>Geometri &amp; Pengukuran:</strong> Bangun datar, bangun ruang, satuan baku, kecepatan, luas/volume, sudut.</p>
-          <p>• <strong>Data:</strong> Piktogram, diagram batang, tabel frekuensi, dan penafsiran data.</p>
+          <div class="font-bold text-slate-800">Petunjuk Pengerjaan:</div>
+          <p>• Bacalah teks cerita dan amati gambar/diagram di panel sebelah kiri dengan saksama.</p>
+          <p>• Beberapa nomor soal menggunakan teks bacaan yang sama.</p>
+          <p>• Nilai otomatis terkirim ke rekap guru &amp; sertifikat dapat langsung diunduh.</p>
         </div>
 
         <button onclick="startExam()"
@@ -271,7 +271,7 @@
       <div class="p-5 text-sm text-slate-700 space-y-2">
         <p><strong>Sekolah:</strong> SDN 1 Cepedak, Kec. Bruno, Kab. Purworejo</p>
         <p><strong>Mata Pelajaran:</strong> Matematika (Kelas 5 &amp; 6)</p>
-        <p><strong>Paket Soal:</strong> Paket 1</p>
+        <p><strong>Paket Soal:</strong> Paket 1 (Edisi Stimulus Literasi-Numerasi)</p>
         <p><strong>Jumlah Soal:</strong> 30 Soal (Bilangan, Geometri &amp; Pengukuran, Data)</p>
         <p><strong>Bentuk Soal:</strong> Pilihan Ganda (PG), PG Kompleks (Kotak Centang), Tabel Benar/Salah atau Sesuai/Tidak Sesuai.</p>
         <div class="pt-2 text-right">
@@ -306,38 +306,80 @@
     const MAPEL_SOAL = "Matematika";
     const PAKET_SOAL = "Paket 1";
 
-    // =========================================================================
-    // DATA 30 SOAL MATEMATIKA (SESUAI MATRIKS ASESMEN TKA SD/SEDERAJAT)
-    // =========================================================================
+    // KUMPULAN WACANA STIMULUS LITERASI-NUMERASI (Dipakai bersama untuk beberapa soal)
+    const STIMULUS = {
+      bazar: {
+        title: "Bazar Panen Raya & Gula Semut di Desa Cepedak",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/mtk1_pecahan.png" alt="Ilustrasi Pecahan Kue & Diskon Bazar"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Pada akhir semester, siswa kelas 5 dan 6 <strong>SDN 1 Cepedak</strong> mengadakan <em>Bazar Panen Raya</em> di halaman sekolah. Kegiatan ini bertujuan melatih keterampilan berhitung dan kewirausahaan siswa menggunakan hasil bumi lokal Kecamatan Bruno.</p>
+            <p>Di stan makanan, panitia menjual kue bolu yang dipotong menjadi <strong>4 bagian sama besar</strong>. Setiap pembeli yang membeli paket kue akan mendapat potongan harga (diskon) sebesar <strong>25%</strong>. Sementara itu, di stan hasil bumi, empat siswa membawa bungkusan gula semut dari rumah: <strong>Andi</strong> membawa <strong>3/4 kg</strong>, <strong>Bima</strong> membawa <strong>2/3 kg</strong>, <strong>Citra</strong> membawa <strong>5/6 kg</strong>, dan <strong>Dina</strong> membawa <strong>1/2 kg</strong>.</p>
+          </div>`
+      },
+      koperasi: {
+        title: "Persiapan Koperasi Sekolah & Paket Bakti Sosial",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <p>Selain bazar, pengurus koperasi SDN 1 Cepedak juga menyiapkan perlengkapan belajar dan paket bakti sosial untuk siswa yang membutuhkan. Panitia membeli <strong>12 kotak pensil</strong> yang masing-masing berisi <strong>8 batang pensil</strong> untuk dibagikan rata kepada <strong>24 siswa</strong>.</p>
+            <p>Di meja panitia juga tercatat jadwal kunjungan siswa ke perpustakaan desa: <strong>Rina</strong> rutin berkunjung setiap <strong>4 hari sekali</strong>, sedangkan <strong>Sari</strong> setiap <strong>6 hari sekali</strong>. Pada tanggal <strong>1 November</strong> mereka berkunjung bersama-sama. Untuk bakti sosial, siswa menyiapkan <strong>24 buku tulis</strong> dan <strong>36 pensil</strong> yang akan dikemas ke dalam paket bingkisan dengan jumlah isi sama banyak.</p>
+          </div>`
+      },
+      kubus: {
+        title: "Lomba Merakit Bangun Ruang di Kelas 6",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/mtk1_kubus.png" alt="Ilustrasi 3D Susunan Kubus Satuan"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Pada pelajaran Matematika, Pak Guru mengajak siswa kelas 6 mengikuti lomba merakit bangun ruang menggunakan kubus satuan berwarna biru. Setiap kelompok diminta mengamati benda dari tiga sudut pandang berbeda: <strong>tampak depan</strong>, <strong>tampak atas</strong>, dan <strong>tampak samping</strong>.</p>
+            <p>Kelompok Bima berhasil membuat susunan kubus yang bagian lapisan bawahnya terdiri dari <strong>2 baris × 2 kolom</strong> kubus satuan yang tersusun rapat. Kemudian, tepat di atas salah satu kubus di sudut belakang sebelah kiri, mereka menumpuk <strong>1 kubus satuan</strong> lagi.</p>
+          </div>`
+      },
+      kebun: {
+        title: "Merawat Kebun Toga & Menghias Kelas",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/mtk1_kebun.png" alt="Ilustrasi Kebun Persegi Panjang dan Bendera Segitiga"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Jumat pagi di SDN 1 Cepedak diadakan kegiatan Jumat Bersih. Siswa bergotong royong merapikan kebun tanaman obat keluarga (toga) yang berbentuk <strong>persegi panjang</strong> dengan ukuran panjang <strong>12 meter</strong> dan lebar <strong>8 meter</strong>. Di sekeliling kebun tersebut akan dipasang pagar bambu sederhana.</p>
+            <p>Di dalam ruang kelas, beberapa siswa menghias sudut baca dengan bendera hias berbentuk <strong>segitiga</strong> yang memiliki alas <strong>14 cm</strong> dan tinggi <strong>10 cm</strong>. Di pojok kelas juga terdapat akuarium berbentuk <strong>balok</strong> berukuran panjang <strong>50 cm</strong>, lebar <strong>30 cm</strong>, dan tinggi <strong>40 cm</strong> yang akan diisi air bersih.</p>
+          </div>`
+      },
+      olahraga: {
+        title: "Data Olahraga Kesukaan & Nilai Ulangan",
+        html: `
+          <div class="space-y-3 text-slate-800 leading-relaxed">
+            <img src="images/mtk1_diagram.png" alt="Diagram Batang Olahraga Kesukaan Siswa Kelas 6"
+                 class="w-full max-w-md mx-auto rounded-xl border border-slate-200 shadow-sm mb-3"
+                 onerror="this.style.display='none';" />
+            <p>Ketua kelas 6 SDN 1 Cepedak mendata olahraga kesukaan seluruh teman sekelasnya untuk persiapan lomba antar-SD se-Kecamatan Bruno. Hasil pendataan menunjukkan: <strong>Sepak Bola (12 siswa)</strong>, <strong>Voli (8 siswa)</strong>, <strong>Badminton (6 siswa)</strong>, dan <strong>Renang (4 siswa)</strong>.</p>
+            <p>Sementara itu, rekap nilai ulangan Matematika kelas 6 tercatat sebagai berikut: <strong>Nilai 70 = 4 siswa</strong>, <strong>Nilai 80 = 10 siswa</strong>, <strong>Nilai 90 = 8 siswa</strong>, dan <strong>Nilai 100 = 3 siswa</strong>.</p>
+          </div>`
+      }
+    };
+
     const QUESTIONS = [
       // ---------------- ELEMEN 1: BILANGAN (1 - 10) ----------------
       {
         id: 1, elemen: "Bilangan", sub: "Pecahan Senilai", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🍰",
-        stimulusTitle: "Pecahan Senilai dengan Gambar",
-        stimulusHtml: `
-          <p class="mb-3">Perhatikan gambar bagian yang diarsir biru pada persegi panjang berikut ini:</p>
-          <div class="flex justify-center my-3">
-            <svg viewBox="0 0 320 90" class="w-full max-w-xs border border-slate-300 rounded-lg bg-white p-2">
-              <rect x="20" y="20" width="70" height="50" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
-              <rect x="90" y="20" width="70" height="50" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
-              <rect x="160" y="20" width="70" height="50" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
-              <rect x="230" y="20" width="70" height="50" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-600 text-center">Gambar menunjukkan 2 bagian diarsir dari 4 bagian sama besar.</p>
-        `,
-        text: "Pecahan yang <strong>senilai</strong> dengan bagian yang diarsir pada gambar di atas adalah...",
+        stimulusTitle: STIMULUS.bazar.title,
+        stimulusHtml: STIMULUS.bazar.html,
+        text: "Pada bazar tersebut, jika seseorang membeli <strong>2 potong</strong> kue bolu dari 4 bagian sama besar (pecahan 2/4), pecahan lain yang <strong>senilai</strong> dengan bagian kue yang dibeli adalah...",
         options: ["1/3", "3/6", "2/5", "3/8"],
         answer: 1,
-        explanation: "Gambar menunjukkan 2/4 = 1/2. Pecahan yang senilai dengan 1/2 adalah 3/6 (karena 3 ÷ 6 = 1/2)."
+        explanation: "2/4 jika disederhanakan menjadi 1/2. Pecahan yang senilai dengan 1/2 adalah 3/6 (karena 3 ÷ 6 = 1/2)."
       },
       {
         id: 2, elemen: "Bilangan", sub: "Perbandingan & Pengurutan Pecahan", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "⚖️",
-        stimulusTitle: "Panen Kopi dan Gula Semut",
-        stimulusHtml: `<p>Empat orang siswa SDN 1 Cepedak membawa bungkusan gula semut untuk praktik bazar sekolah dengan berat sebagai berikut: <strong>Andi</strong> (3/4 kg), <strong>Bima</strong> (2/3 kg), <strong>Citra</strong> (5/6 kg), dan <strong>Dina</strong> (1/2 kg).</p>`,
-        text: "Urutan nama siswa dari yang membawa gula semut <strong>paling ringan hingga paling berat</strong> adalah...",
+        stimulusTitle: STIMULUS.bazar.title,
+        stimulusHtml: STIMULUS.bazar.html,
+        text: "Berdasarkan bacaan di atas, urutan nama siswa dari yang membawa gula semut <strong>paling ringan hingga paling berat</strong> adalah...",
         options: [
           "Dina, Bima, Andi, Citra",
           "Dina, Andi, Bima, Citra",
@@ -345,14 +387,14 @@
           "Bima, Dina, Andi, Citra"
         ],
         answer: 0,
-        explanation: "Samakan penyebut menjadi 12: Dina 1/2 = 6/12, Bima 2/3 = 8/12, Andi 3/4 = 9/12, Citra 5/6 = 10/12. Urutan dari terkecil: Dina, Bima, Andi, Citra."
+        explanation: "Samakan penyebut menjadi 12: Dina 1/2 = 6/12, Bima 2/3 = 8/12, Andi 3/4 = 9/12, Citra 5/6 = 10/12."
       },
       {
         id: 3, elemen: "Bilangan", sub: "Relasi Pecahan, Desimal, Persen", type: "pgk",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🔢",
-        stimulusTitle: "Berbagai Bentuk Pecahan",
-        stimulusHtml: `<p>Di toko koperasi sekolah terdapat diskon sebesar <strong>25%</strong> untuk setiap pembelian alat tulis.</p>`,
-        text: "Pilihlah bentuk pecahan biasa dan desimal yang <strong>senilai</strong> dengan <strong>25%</strong>! (Jawaban benar lebih dari satu)",
+        stimulusTitle: STIMULUS.bazar.title,
+        stimulusHtml: STIMULUS.bazar.html,
+        text: "Pilihlah bentuk pecahan biasa dan desimal yang <strong>senilai</strong> dengan diskon <strong>25%</strong> pada bazar tersebut! (Jawaban benar lebih dari satu)",
         options: ["1/4", "0,25", "2/5", "25/100"],
         answer: [0, 1, 3],
         explanation: "25% = 25/100 = 1/4 = 0,25. Sedangkan 2/5 = 40% = 0,4."
@@ -360,9 +402,9 @@
       {
         id: 4, elemen: "Bilangan", sub: "Operasi Bilangan Cacah", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🛒",
-        stimulusTitle: "Belanja Perlengkapan Kelas",
-        stimulusHtml: `<p>Panitia kelas 6 membeli <strong>12 kotak pensil</strong>. Setiap kotak berisi <strong>8 batang pensil</strong>. Pensil tersebut akan dibagikan sama banyak kepada <strong>24 siswa</strong> di kelas.</p>`,
-        text: "Berapa batang pensil yang diterima oleh setiap siswa?",
+        stimulusTitle: STIMULUS.koperasi.title,
+        stimulusHtml: STIMULUS.koperasi.html,
+        text: "Berdasarkan informasi pada teks di atas, berapa batang pensil yang diterima oleh setiap siswa?",
         options: ["3 batang", "4 batang", "5 batang", "6 batang"],
         answer: 1,
         explanation: "Total pensil = 12 × 8 = 96 batang. Dibagi 24 siswa: 96 ÷ 24 = 4 batang per siswa."
@@ -370,19 +412,19 @@
       {
         id: 5, elemen: "Bilangan", sub: "Operasi Bilangan Cacah", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🧮",
-        stimulusTitle: "Hitung Campuran Bilangan Cacah",
-        stimulusHtml: `<p>Perhatikan operasi hitung bilangan cacah berikut:<br><strong class="text-lg text-[#1b4f9c]">1.250 + 450 × 2 − 350 = ...</strong></p>`,
-        text: "Hasil dari operasi hitung tersebut adalah...",
+        stimulusTitle: "Catatan Kas Koperasi Sekolah",
+        stimulusHtml: `<p class="mb-2">Dalam catatan kas mingguan koperasi SDN 1 Cepedak, bendahara menuliskan perhitungan saldo berikut:</p><p class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-center text-lg font-extrabold text-[#1b4f9c]">1.250 + 450 × 2 − 350 = ...</p>`,
+        text: "Hasil dari operasi hitung campuran bilangan cacah tersebut adalah...",
         options: ["1.700", "1.800", "2.150", "3.050"],
         answer: 1,
-        explanation: "Kerjakan perkalian terlebih dahulu: 450 × 2 = 900. Lalu 1.250 + 900 − 350 = 2.150 − 350 = 1.800."
+        explanation: "Kerjakan perkalian terlebih dahulu: 450 × 2 = 900. Lalu 1.250 + 900 − 350 = 1.800."
       },
       {
         id: 6, elemen: "Bilangan", sub: "Penjumlahan & Pengurangan Pecahan", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🫗",
-        stimulusTitle: "Persediaan Minyak Goreng",
-        stimulusHtml: `<p>Ibu memiliki persediaan <strong>2 1/2 liter</strong> minyak goreng. Kemudian Ibu membeli lagi <strong>1 1/4 liter</strong>. Setelah digunakan untuk menggoreng pisang sebanyak <strong>3/4 liter</strong>, berapa sisa minyak goreng Ibu sekarang?</p>`,
-        text: "Sisa minyak goreng Ibu adalah...",
+        stimulusTitle: "Dapur Bazar Ibu-Ibu PKK",
+        stimulusHtml: `<p>Untuk menggoreng pisang dan singkong di acara bazar, Ibu memiliki persediaan <strong>2 1/2 liter</strong> minyak goreng. Kemudian Ibu membeli lagi <strong>1 1/4 liter</strong>. Setelah digunakan sebanyak <strong>3/4 liter</strong>, minyak goreng tersebut disimpan kembali di dapur.</p>`,
+        text: "Sisa minyak goreng Ibu sekarang adalah...",
         options: ["2 1/2 liter", "3 liter", "3 1/4 liter", "3 1/2 liter"],
         answer: 1,
         explanation: "2 1/2 + 1 1/4 − 3/4 = 2 2/4 + 1 1/4 − 3/4 = 3 3/4 − 3/4 = 3 liter."
@@ -391,7 +433,7 @@
         id: 7, elemen: "Bilangan", sub: "Perkalian Pecahan dengan Bilangan Asli", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🌾",
         stimulusTitle: "Hasil Panen di Kebun Desa",
-        stimulusHtml: `<p>Pak Slamet memanen <strong>40 kg</strong> cabai merah. Sebanyak <strong>3/5 bagian</strong> dari hasil panen tersebut dijual ke Pasar Bruno.</p>`,
+        stimulusHtml: `<p>Pak Slamet, seorang petani di Desa Cepedak, memanen <strong>40 kg</strong> cabai merah segar dari kebunnya. Sebanyak <strong>3/5 bagian</strong> dari hasil panen tersebut dijual ke Pasar Bruno, sedangkan sisanya dibagikan kepada tetangga sekitar.</p>`,
         text: "Berapa kilogram cabai merah yang dijual Pak Slamet ke Pasar Bruno?",
         options: ["16 kg", "20 kg", "24 kg", "30 kg"],
         answer: 2,
@@ -400,8 +442,8 @@
       {
         id: 8, elemen: "Bilangan", sub: "Pembagian Pecahan dengan Bilangan Asli", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🎀",
-        stimulusTitle: "Membagi Pita Hiasan",
-        stimulusHtml: `<p>Salsa memiliki pita sepanjang <strong>3/4 meter</strong>. Pita tersebut dipotong menjadi <strong>3 bagian sama panjang</strong> untuk hiasan kelas.</p>`,
+        stimulusTitle: "Membagi Pita Hiasan Stan",
+        stimulusHtml: `<p>Untuk mempercantik stan bazar kelas 6, Salsa memiliki pita hias berwarna merah putih sepanjang <strong>3/4 meter</strong>. Pita tersebut dipotong menjadi <strong>3 bagian sama panjang</strong> agar dapat dipasang di tiga sisi meja.</p>`,
         text: "Panjang setiap potongan pita adalah...",
         options: ["1/4 meter", "1/3 meter", "2/4 meter", "9/4 meter"],
         answer: 0,
@@ -410,19 +452,19 @@
       {
         id: 9, elemen: "Bilangan", sub: "KPK (Kelipatan Persekutuan Terkecil)", type: "pg",
         badgeColor: "from-indigo-700 to-blue-600", icon: "📅",
-        stimulusTitle: "Jadwal Kunjungan Perpustakaan",
-        stimulusHtml: `<p>Rina berkunjung ke perpustakaan setiap <strong>4 hari sekali</strong>, sedangkan Sari berkunjung setiap <strong>6 hari sekali</strong>. Pada tanggal <strong>1 November</strong> mereka berkunjung bersama-sama.</p>`,
-        text: "Pada tanggal berapa mereka akan berkunjung ke perpustakaan bersama-sama lagi?",
+        stimulusTitle: STIMULUS.koperasi.title,
+        stimulusHtml: STIMULUS.koperasi.html,
+        text: "Pada tanggal berapa Rina dan Sari akan berkunjung ke perpustakaan bersama-sama lagi?",
         options: ["11 November", "12 November", "13 November", "14 November"],
         answer: 2,
-        explanation: "KPK dari 4 dan 6 adalah 12. Mereka bertemu lagi 12 hari setelah 1 November, yaitu 1 + 12 = 13 November."
+        explanation: "KPK dari 4 dan 6 adalah 12. Mereka bertemu lagi 12 hari setelah 1 November, yaitu 13 November."
       },
       {
         id: 10, elemen: "Bilangan", sub: "FPB (Faktor Persekutuan Terbesar)", type: "table",
         badgeColor: "from-indigo-700 to-blue-600", icon: "🎁",
-        stimulusTitle: "Paket Bingkisan Bakti Sosial",
-        stimulusHtml: `<p>Siswa SDN 1 Cepedak menyiapkan <strong>24 buku tulis</strong> dan <strong>36 pensil</strong> untuk dikemas ke dalam paket bingkisan dengan isi sama banyak di setiap paket (jumlah paket terbanyak).</p>`,
-        text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!",
+        stimulusTitle: STIMULUS.koperasi.title,
+        stimulusHtml: STIMULUS.koperasi.html,
+        text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> mengenai paket bingkisan bakti sosial tersebut!",
         columns: ["Benar", "Salah"],
         rows: [
           "Jumlah paket bingkisan terbanyak yang dapat dibuat adalah 12 paket.",
@@ -437,8 +479,8 @@
       {
         id: 11, elemen: "Geometri dan Pengukuran", sub: "Bentuk Bangun Datar", type: "pgk",
         badgeColor: "from-emerald-600 to-teal-500", icon: "📐",
-        stimulusTitle: "Sifat-Sifat Bangun Datar",
-        stimulusHtml: `<p>Amatilah sifat-sifat bangun datar segi empat dalam kehidupan sehari-hari, misalnya ubin lantai dan permukaan meja belajar.</p>`,
+        stimulusTitle: "Ubin Lantai & Papan Meja Sekolah",
+        stimulusHtml: `<p>Di dalam ruang kelas SDN 1 Cepedak terdapat banyak benda berbentuk bangun datar segi empat. Ubin lantai kelas berbentuk <strong>persegi</strong>, sedangkan papan tulis dan permukaan meja berbentuk persegi panjang.</p>`,
         text: "Manakah yang merupakan sifat-sifat bangun datar <strong>persegi</strong>? (Jawaban benar lebih dari satu)",
         options: [
           "Keempat sisinya sama panjang.",
@@ -452,25 +494,9 @@
       {
         id: 12, elemen: "Geometri dan Pengukuran", sub: "Konstruksi Bangun Ruang & Spasial", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "🧊",
-        stimulusTitle: "Visualisasi Susunan Kubus",
-        stimulusHtml: `
-          <p class="mb-3">Perhatikan susunan kubus satuan berikut (lapisan bawah 2×2 kubus, dan di sudut belakang kiri ditumpuk 1 kubus lagi):</p>
-          <div class="flex justify-center my-3">
-            <svg viewBox="0 0 260 130" class="w-full max-w-xs border border-slate-300 rounded-lg bg-slate-50 p-2">
-              <text x="15" y="20" font-size="11" fill="#475569" font-weight="bold">Tampak Depan</text>
-              <rect x="20" y="75" width="40" height="40" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
-              <rect x="60" y="75" width="40" height="40" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
-              <rect x="20" y="35" width="40" height="40" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
-              <text x="145" y="20" font-size="11" fill="#475569" font-weight="bold">Tampak Atas</text>
-              <rect x="150" y="35" width="38" height="38" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
-              <rect x="188" y="35" width="38" height="38" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
-              <rect x="150" y="73" width="38" height="38" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
-              <rect x="188" y="73" width="38" height="38" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-600 text-center">Lapisan bawah terdiri dari 2 baris × 2 kolom, di atas kotak biru tua ada 1 kubus tambahan.</p>
-        `,
-        text: "Berapa jumlah seluruh kubus satuan pada susunan bangun ruang tersebut?",
+        stimulusTitle: STIMULUS.kubus.title,
+        stimulusHtml: STIMULUS.kubus.html,
+        text: "Berapa jumlah seluruh kubus satuan pada susunan bangun ruang yang dibuat oleh kelompok Bima?",
         options: ["4 kubus satuan", "5 kubus satuan", "6 kubus satuan", "7 kubus satuan"],
         answer: 1,
         explanation: "Lapisan bawah = 2 × 2 = 4 kubus. Lapisan atas = 1 kubus. Total = 4 + 1 = 5 kubus satuan."
@@ -478,8 +504,8 @@
       {
         id: 13, elemen: "Geometri dan Pengukuran", sub: "Satuan Baku Panjang", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "📏",
-        stimulusTitle: "Jarak Menuju Sekolah",
-        stimulusHtml: `<p>Jarak rumah Bima ke SDN 1 Cepedak adalah <strong>1,5 km</strong>. Setelah berjalan sejauh <strong>650 m</strong>, Bima berhenti sebentar di warung.</p>`,
+        stimulusTitle: "Perjalanan Pagi Menuju Sekolah",
+        stimulusHtml: `<p>Setiap pagi Bima berjalan kaki menuju SDN 1 Cepedak bersama teman-temannya. Jarak dari rumah Bima ke sekolah adalah <strong>1,5 km</strong>. Setelah berjalan sejauh <strong>650 m</strong>, Bima berhenti sebentar di depan warung untuk menunggu Rudi.</p>`,
         text: "Berapa meter lagi sisa jarak yang harus ditempuh Bima untuk sampai ke sekolah?",
         options: ["750 m", "800 m", "850 m", "950 m"],
         answer: 2,
@@ -488,19 +514,19 @@
       {
         id: 14, elemen: "Geometri dan Pengukuran", sub: "Satuan Baku Volume", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "🧴",
-        stimulusTitle: "Mengisi Galon Air",
-        stimulusHtml: `<p>Ibu membeli <strong>2 liter</strong> air mineral dalam botol besar. Air tersebut dituangkan ke dalam 5 gelas yang masing-masing berisi <strong>250 ml</strong>.</p>`,
+        stimulusTitle: "Menyiapkan Minuman Kerja Bakti",
+        stimulusHtml: `<p>Saat istirahat kerja bakti, Ibu membeli <strong>2 liter</strong> air mineral dalam botol besar. Air tersebut dituangkan ke dalam <strong>5 gelas</strong> yang masing-masing berisi <strong>250 ml</strong> untuk dibagikan kepada panitia.</p>`,
         text: "Berapa mililiter sisa air mineral di dalam botol besar sekarang?",
         options: ["500 ml", "650 ml", "750 ml", "1.000 ml"],
         answer: 2,
-        explanation: "2 liter = 2.000 ml. Air yang dituangkan = 5 × 250 ml = 1.250 ml. Sisa = 2.000 − 1.250 = 750 ml."
+        explanation: "2 liter = 2.000 ml. Air dituangkan = 5 × 250 ml = 1.250 ml. Sisa = 2.000 − 1.250 = 750 ml."
       },
       {
         id: 15, elemen: "Geometri dan Pengukuran", sub: "Satuan Baku Berat", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "⚖️",
-        stimulusTitle: "Belanja di Pasar",
-        stimulusHtml: `<p>Ibu membeli <strong>1,2 kg</strong> beras, <strong>500 gram</strong> gula pasir, dan <strong>300 gram</strong> bawang merah.</p>`,
-        text: "Berapa kilogram berat seluruh belanjaan Ibu?",
+        stimulusTitle: "Belanja Bahan Dapur di Pasar Bruno",
+        stimulusHtml: `<p>Pada hari Minggu pagi, Ibu pergi ke Pasar Bruno untuk berbelanja kebutuhan dapur. Di dalam tas belanjaannya terdapat <strong>1,2 kg</strong> beras, <strong>500 gram</strong> gula pasir, dan <strong>300 gram</strong> bawang merah.</p>`,
+        text: "Berapa kilogram berat seluruh belanjaan Ibu tersebut?",
         options: ["1,8 kg", "2,0 kg", "2,2 kg", "2,5 kg"],
         answer: 1,
         explanation: "1,2 kg = 1.200 g. Total = 1.200 + 500 + 300 = 2.000 g = 2,0 kg."
@@ -508,8 +534,8 @@
       {
         id: 16, elemen: "Geometri dan Pengukuran", sub: "Satuan Waktu", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "⏰",
-        stimulusTitle: "Kegiatan Upacara & Belajar",
-        stimulusHtml: `<p>Siswa kelas 6 mulai mengerjakan latihan soal pada pukul <strong>08.15</strong> dan selesai pada pukul <strong>09.45</strong>.</p>`,
+        stimulusTitle: "Jadwal Latihan Soal di Kelas",
+        stimulusHtml: `<p>Untuk mempersiapkan diri menghadapi ujian akhir, siswa kelas 6 mengikuti latihan soal terjadwal. Mereka mulai mengerjakan tepat pada pukul <strong>08.15</strong> dan seluruh siswa selesai mengumpulkan jawaban pada pukul <strong>09.45</strong>.</p>`,
         text: "Berapa <strong>menit</strong> lama waktu yang digunakan siswa untuk mengerjakan latihan soal tersebut?",
         options: ["75 menit", "80 menit", "90 menit", "105 menit"],
         answer: 2,
@@ -517,10 +543,10 @@
       },
       {
         id: 17, elemen: "Geometri dan Pengukuran", sub: "Kecepatan (Laju Perubahan)", type: "pg",
-        badgeColor: "from-emerald-600 to-teal-500", icon: "🚲",
-        stimulusTitle: "Bersepeda ke Rumah Nenek",
-        stimulusHtml: `<p>Ayah mengendarai sepeda motor dari Bruno ke Purworejo dengan jarak <strong>30 km</strong> dalam waktu <strong>1/2 jam</strong> (30 menit).</p>`,
-        text: "Berapa kecepatan rata-rata sepeda motor Ayah?",
+        badgeColor: "from-emerald-600 to-teal-500", icon: "🏍️",
+        stimulusTitle: "Perjalanan dari Bruno ke Kota Purworejo",
+        stimulusHtml: `<p>Pada hari libur, Ayah mengendarai sepeda motor dari rumah di Kecamatan Bruno menuju pusat Kabupaten Purworejo. Jarak tempuh perjalanan tersebut adalah <strong>30 km</strong> dan Ayah tiba dalam waktu <strong>1/2 jam</strong> (30 menit).</p>`,
+        text: "Berapa kecepatan rata-rata sepeda motor Ayah selama perjalanan?",
         options: ["45 km/jam", "50 km/jam", "60 km/jam", "75 km/jam"],
         answer: 2,
         explanation: "Kecepatan = Jarak ÷ Waktu = 30 km ÷ 0,5 jam = 60 km/jam."
@@ -528,18 +554,9 @@
       {
         id: 18, elemen: "Geometri dan Pengukuran", sub: "Keliling Bangun Datar", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "🟩",
-        stimulusTitle: "Memagari Kebun Sekolah",
-        stimulusHtml: `
-          <p class="mb-2">Kebun sekolah SDN 1 Cepedak berbentuk persegi panjang seperti gambar berikut:</p>
-          <div class="flex justify-center my-3">
-            <svg viewBox="0 0 280 120" class="w-full max-w-xs">
-              <rect x="40" y="25" width="200" height="70" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-              <text x="140" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">12 m</text>
-              <text x="255" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">8 m</text>
-            </svg>
-          </div>
-        `,
-        text: "Berapa <strong>keliling</strong> kebun sekolah tersebut?",
+        stimulusTitle: STIMULUS.kebun.title,
+        stimulusHtml: STIMULUS.kebun.html,
+        text: "Berapa <strong>keliling</strong> pagar bambu yang mengelilingi kebun toga sekolah tersebut?",
         options: ["20 m", "32 m", "40 m", "96 m"],
         answer: 2,
         explanation: "Keliling persegi panjang = 2 × (p + l) = 2 × (12 + 8) = 2 × 20 = 40 m."
@@ -547,19 +564,9 @@
       {
         id: 19, elemen: "Geometri dan Pengukuran", sub: "Luas Bangun Datar (Segitiga)", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "🔺",
-        stimulusTitle: "Luas Bendera Hias",
-        stimulusHtml: `
-          <p class="mb-2">Sebuah bendera hias berbentuk segitiga memiliki alas <strong>14 cm</strong> dan tinggi <strong>10 cm</strong>.</p>
-          <div class="flex justify-center my-3">
-            <svg viewBox="0 0 240 120" class="w-full max-w-xs">
-              <polygon points="40,100 200,100 120,20" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
-              <line x1="120" y1="20" x2="120" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="4"/>
-              <text x="120" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">alas = 14 cm</text>
-              <text x="142" y="66" font-size="12" font-weight="bold" fill="#dc2626">t = 10 cm</text>
-            </svg>
-          </div>
-        `,
-        text: "Berapa luas bendera hias berbentuk segitiga tersebut?",
+        stimulusTitle: STIMULUS.kebun.title,
+        stimulusHtml: STIMULUS.kebun.html,
+        text: "Berapa <strong>luas</strong> satu buah bendera hias berbentuk segitiga yang dibuat siswa?",
         options: ["50 cm²", "70 cm²", "120 cm²", "140 cm²"],
         answer: 1,
         explanation: "Luas segitiga = 1/2 × alas × tinggi = 1/2 × 14 × 10 = 70 cm²."
@@ -567,40 +574,28 @@
       {
         id: 20, elemen: "Geometri dan Pengukuran", sub: "Volume Kubus dan Balok", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "📦",
-        stimulusTitle: "Akuarium di Ruang Kelas",
-        stimulusHtml: `<p>Di pojok ruang kelas terdapat sebuah akuarium berbentuk <strong>balok</strong> dengan ukuran panjang <strong>50 cm</strong>, lebar <strong>30 cm</strong>, dan tinggi <strong>40 cm</strong>.</p>`,
-        text: "Berapa <strong>liter</strong> volume air maksimal yang dapat ditampung akuarium tersebut? (1 liter = 1.000 cm³)",
+        stimulusTitle: STIMULUS.kebun.title,
+        stimulusHtml: STIMULUS.kebun.html,
+        text: "Berapa <strong>liter</strong> volume air maksimal yang dapat ditampung akuarium balok di pojok kelas? (1 liter = 1.000 cm³)",
         options: ["45 liter", "50 liter", "60 liter", "65 liter"],
         answer: 2,
-        explanation: "Volume = 50 × 30 × 40 = 60.000 cm³. Dalam liter: 60.000 ÷ 1.000 = 60 liter."
+        explanation: "Volume = 50 × 30 × 40 = 60.000 cm³ = 60 liter."
       },
       {
         id: 21, elemen: "Geometri dan Pengukuran", sub: "Besar Sudut", type: "pg",
         badgeColor: "from-emerald-600 to-teal-500", icon: "🕘",
-        stimulusTitle: "Sudut pada Jarum Jam",
-        stimulusHtml: `
-          <p class="mb-2">Perhatikan gambar jarum jam yang menunjukkan tepat pukul <strong>03.00</strong>:</p>
-          <div class="flex justify-center my-3">
-            <svg viewBox="0 0 140 140" class="w-32 h-32">
-              <circle cx="70" cy="70" r="60" fill="#fff" stroke="#1b4f9c" stroke-width="4"/>
-              <line x1="70" y1="70" x2="70" y2="25" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-              <line x1="70" y1="70" x2="110" y2="70" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="70" cy="70" r="4" fill="#1e293b"/>
-              <text x="70" y="20" text-anchor="middle" font-size="10" font-weight="bold">12</text>
-              <text x="121" y="74" text-anchor="middle" font-size="10" font-weight="bold">3</text>
-            </svg>
-          </div>
-        `,
+        stimulusTitle: "Jarum Jam Dinding di Ruang Guru",
+        stimulusHtml: `<p>Di dinding ruang kelas terpasang jam dinding bulat. Pada saat bel istirahat berbunyi, jarum panjang menunjuk angka <strong>12</strong> dan jarum pendek menunjuk tepat angka <strong>3</strong> (pukul <strong>03.00</strong>).</p>`,
         text: "Besar sudut terkecil yang dibentuk oleh kedua jarum jam pada pukul 03.00 adalah...",
         options: ["45° (sudut lancip)", "60° (sudut lancip)", "90° (sudut siku-siku)", "120° (sudut tumpul)"],
         answer: 2,
-        explanation: "Satu putaran penuh 360° dibagi 12 jam = 30° per jam. Pukul 03.00 membentuk 3 × 30° = 90° (sudut siku-siku)."
+        explanation: "Satu putaran 360° ÷ 12 = 30° per jam. Pukul 03.00 membentuk 3 × 30° = 90° (sudut siku-siku)."
       },
       {
         id: 22, elemen: "Geometri dan Pengukuran", sub: "Penaksiran Ukuran", type: "table",
         badgeColor: "from-emerald-600 to-teal-500", icon: "📏",
-        stimulusTitle: "Menaksir Ukuran Benda di Sekitar",
-        stimulusHtml: `<p>Perhatikan perkiraan (taksiran) ukuran beberapa benda di lingkungan SDN 1 Cepedak.</p>`,
+        stimulusTitle: "Menaksir Ukuran Benda di Sekolah",
+        stimulusHtml: `<p>Dalam kegiatan belajar mengukur, siswa diajak menaksir (memperkirakan) ukuran panjang dan berat beberapa benda di sekitar ruang kelas sebelum mengukurnya dengan alat ukur baku.</p>`,
         text: "Tentukan <strong>Sesuai</strong> atau <strong>Tidak Sesuai</strong> untuk setiap taksiran ukuran berikut!",
         columns: ["Sesuai", "Tidak Sesuai"],
         rows: [
@@ -618,46 +613,23 @@
         badgeColor: "from-amber-600 to-orange-500", icon: "📊",
         stimulusTitle: "Piktogram Peminjaman Buku Perpustakaan",
         stimulusHtml: `
-          <p class="mb-2 text-sm">Berikut data peminjaman buku cerita (1 simbol 📘 = <strong>4 buku</strong>):</p>
+          <p class="mb-2 text-sm">Berikut data peminjaman buku cerita di perpustakaan sekolah (1 simbol 📘 = <strong>4 buku</strong>):</p>
           <table class="w-full text-sm border border-slate-300 bg-white rounded-lg overflow-hidden">
             <tr class="bg-amber-100 border-b border-slate-300"><th class="p-2 text-left">Hari</th><th class="p-2 text-left">Banyak Buku</th></tr>
             <tr class="border-b border-slate-200"><td class="p-2 font-semibold">Senin</td><td class="p-2">📘 📘 📘</td></tr>
             <tr class="border-b border-slate-200"><td class="p-2 font-semibold">Selasa</td><td class="p-2">📘 📘</td></tr>
             <tr><td class="p-2 font-semibold">Rabu</td><td class="p-2">📘 📘 📘 📘</td></tr>
-          </table>
-        `,
+          </table>`,
         text: "Berapa jumlah seluruh buku yang dipinjam dari hari Senin sampai Rabu?",
         options: ["9 buku", "28 buku", "32 buku", "36 buku"],
         answer: 3,
-        explanation: "Total simbol = 3 + 2 + 4 = 9 simbol. Setiap simbol mewakili 4 buku: 9 × 4 = 36 buku."
+        explanation: "Total simbol = 3 + 2 + 4 = 9 simbol. 9 × 4 buku = 36 buku."
       },
       {
         id: 24, elemen: "Data", sub: "Diagram Batang", type: "pg",
         badgeColor: "from-amber-600 to-orange-500", icon: "📈",
-        stimulusTitle: "Diagram Batang Olahraga Kesukaan",
-        stimulusHtml: `
-          <p class="mb-2 text-sm">Perhatikan diagram batang olahraga kesukaan siswa kelas 6:</p>
-          <svg viewBox="0 0 320 175" class="w-full max-w-sm mx-auto bg-white border border-slate-200 rounded-lg p-2">
-            <line x1="40" y1="140" x2="300" y2="140" stroke="#475569" stroke-width="2"/>
-            <line x1="40" y1="20" x2="40" y2="140" stroke="#475569" stroke-width="2"/>
-            <text x="32" y="144" text-anchor="end" font-size="10">0</text>
-            <text x="32" y="114" text-anchor="end" font-size="10">4</text>
-            <text x="32" y="84" text-anchor="end" font-size="10">8</text>
-            <text x="32" y="54" text-anchor="end" font-size="10">12</text>
-            <rect x="60" y="50" width="40" height="90" fill="#2563eb"/>
-            <text x="80" y="45" text-anchor="middle" font-size="10" font-weight="bold">12</text>
-            <text x="80" y="156" text-anchor="middle" font-size="10">Sepak Bola</text>
-            <rect x="125" y="80" width="40" height="60" fill="#10b981"/>
-            <text x="145" y="75" text-anchor="middle" font-size="10" font-weight="bold">8</text>
-            <text x="145" y="156" text-anchor="middle" font-size="10">Voli</text>
-            <rect x="190" y="95" width="40" height="45" fill="#f59e0b"/>
-            <text x="210" y="90" text-anchor="middle" font-size="10" font-weight="bold">6</text>
-            <text x="210" y="156" text-anchor="middle" font-size="10">Badminton</text>
-            <rect x="255" y="110" width="35" height="30" fill="#ef4444"/>
-            <text x="272" y="105" text-anchor="middle" font-size="10" font-weight="bold">4</text>
-            <text x="272" y="156" text-anchor="middle" font-size="10">Renang</text>
-          </svg>
-        `,
+        stimulusTitle: STIMULUS.olahraga.title,
+        stimulusHtml: STIMULUS.olahraga.html,
         text: "Berapa <strong>selisih</strong> siswa yang gemar Sepak Bola dengan siswa yang gemar Renang?",
         options: ["4 siswa", "6 siswa", "8 siswa", "16 siswa"],
         answer: 2,
@@ -666,9 +638,9 @@
       {
         id: 25, elemen: "Data", sub: "Penggunaan Data (Diagram Batang)", type: "pg",
         badgeColor: "from-amber-600 to-orange-500", icon: "👥",
-        stimulusTitle: "Jumlah Siswa dari Diagram Batang",
-        stimulusHtml: `<p>Gunakan kembali data olahraga kesukaan siswa kelas 6: <strong>Sepak Bola (12)</strong>, <strong>Voli (8)</strong>, <strong>Badminton (6)</strong>, dan <strong>Renang (4)</strong>.</p>`,
-        text: "Berapa jumlah seluruh siswa kelas 6 berdasarkan data tersebut?",
+        stimulusTitle: STIMULUS.olahraga.title,
+        stimulusHtml: STIMULUS.olahraga.html,
+        text: "Berapa jumlah seluruh siswa kelas 6 berdasarkan data olahraga kesukaan tersebut?",
         options: ["26 siswa", "28 siswa", "30 siswa", "32 siswa"],
         answer: 2,
         explanation: "Total siswa = 12 + 8 + 6 + 4 = 30 siswa."
@@ -676,14 +648,9 @@
       {
         id: 26, elemen: "Data", sub: "Tabel Frekuensi", type: "pg",
         badgeColor: "from-amber-600 to-orange-500", icon: "📋",
-        stimulusTitle: "Tabel Nilai Ulangan Matematika",
-        stimulusHtml: `
-          <table class="w-full text-sm border border-slate-300 bg-white rounded-lg overflow-hidden text-center">
-            <tr class="bg-blue-100 border-b border-slate-300"><th class="p-2">Nilai</th><th class="p-2">70</th><th class="p-2">80</th><th class="p-2">90</th><th class="p-2">100</th></tr>
-            <tr><td class="p-2 font-bold">Jumlah Siswa</td><td class="p-2">4</td><td class="p-2">10</td><td class="p-2">8</td><td class="p-2">3</td></tr>
-          </table>
-        `,
-        text: "Berapa banyak siswa yang memperoleh nilai <strong>di atas 80</strong>?",
+        stimulusTitle: STIMULUS.olahraga.title,
+        stimulusHtml: STIMULUS.olahraga.html,
+        text: "Berdasarkan data nilai ulangan Matematika di atas, berapa banyak siswa yang memperoleh nilai <strong>di atas 80</strong>?",
         options: ["8 siswa", "11 siswa", "18 siswa", "21 siswa"],
         answer: 1,
         explanation: "Nilai di atas 80 adalah nilai 90 (8 siswa) dan nilai 100 (3 siswa). Total = 8 + 3 = 11 siswa."
@@ -691,9 +658,9 @@
       {
         id: 27, elemen: "Data", sub: "Pengambilan Informasi Data", type: "pgk",
         badgeColor: "from-amber-600 to-orange-500", icon: "📊",
-        stimulusTitle: "Analisis Tabel Nilai Ulangan",
-        stimulusHtml: `<p>Perhatikan kembali tabel nilai ulangan: Nilai 70 = 4 siswa, Nilai 80 = 10 siswa, Nilai 90 = 8 siswa, Nilai 100 = 3 siswa.</p>`,
-        text: "Manakah pernyataan yang <strong>benar</strong> berdasarkan tabel tersebut? (Jawaban benar lebih dari satu)",
+        stimulusTitle: STIMULUS.olahraga.title,
+        stimulusHtml: STIMULUS.olahraga.html,
+        text: "Manakah pernyataan yang <strong>benar</strong> berdasarkan data nilai ulangan Matematika tersebut? (Jawaban benar lebih dari satu)",
         options: [
           "Nilai yang paling banyak diperoleh siswa adalah 80.",
           "Jumlah seluruh siswa yang mengikuti ulangan adalah 25 siswa.",
@@ -701,23 +668,23 @@
           "Siswa yang mendapat nilai 70 dan 90 berjumlah 12 siswa."
         ],
         answer: [0, 1, 3],
-        explanation: "Paling banyak nilai 80 (10 siswa), total = 4+10+8+3 = 25 siswa, dan 70+90 = 4+8 = 12 siswa. Nilai 100 (3) lebih sedikit dari 70 (4)."
+        explanation: "Paling banyak nilai 80 (10 siswa), total = 4+10+8+3 = 25 siswa, dan 70+90 = 4+8 = 12 siswa."
       },
       {
         id: 28, elemen: "Data", sub: "Tabel Frekuensi", type: "pg",
         badgeColor: "from-amber-600 to-orange-500", icon: "🍎",
         stimulusTitle: "Buah Kesukaan Siswa Kelas 5",
-        stimulusHtml: `<p>Data hasil survei buah kesukaan siswa kelas 5: <strong>Mangga (9)</strong>, <strong>Pisang (6)</strong>, <strong>Jeruk (5)</strong>, dan <strong>Apel (4)</strong>.</p>`,
+        stimulusHtml: `<p>Untuk menentukan menu buah pada acara perpisahan kelas, guru melakukan survei buah kesukaan siswa kelas 5. Hasilnya tercatat: <strong>Mangga (9 siswa)</strong>, <strong>Pisang (6 siswa)</strong>, <strong>Jeruk (5 siswa)</strong>, dan <strong>Apel (4 siswa)</strong>.</p>`,
         text: "Buah yang paling <strong>sedikit</strong> disukai oleh siswa kelas 5 adalah...",
         options: ["Mangga", "Pisang", "Jeruk", "Apel"],
         answer: 3,
-        explanation: "Apel memiliki frekuensi paling kecil yaitu 4 siswa."
+        explanation: "Apel memiliki jumlah pemilih paling kecil, yaitu 4 siswa."
       },
       {
         id: 29, elemen: "Data", sub: "Penggunaan Data (Persentase)", type: "pg",
         badgeColor: "from-amber-600 to-orange-500", icon: "🥧",
         stimulusTitle: "Pengunjung Taman Baca Desa",
-        stimulusHtml: `<p>Dari <strong>20 pengunjung</strong> taman baca pada hari Minggu, sebanyak <strong>5 orang</strong> adalah siswa SD.</p>`,
+        stimulusHtml: `<p>Pada hari Minggu pagi, taman baca desa ramai dikunjungi warga. Dari total <strong>20 pengunjung</strong> yang tercatat pada buku tamu, sebanyak <strong>5 orang</strong> adalah siswa SD.</p>`,
         text: "Berapa persen pengunjung taman baca yang berasal dari siswa SD?",
         options: ["15%", "20%", "25%", "30%"],
         answer: 2,
@@ -727,7 +694,7 @@
         id: 30, elemen: "Data", sub: "Evaluasi Data", type: "table",
         badgeColor: "from-amber-600 to-orange-500", icon: "✅",
         stimulusTitle: "Penjualan Gula Semut Koperasi Desa",
-        stimulusHtml: `<p>Catatan penjualan gula semut selama 3 hari: <strong>Jumat = 15 kg</strong>, <strong>Sabtu = 25 kg</strong>, dan <strong>Minggu = 20 kg</strong>.</p>`,
+        stimulusHtml: `<p>Catatan penjualan gula semut khas Cepedak selama akhir pekan adalah sebagai berikut: hari <strong>Jumat terjual 15 kg</strong>, hari <strong>Sabtu terjual 25 kg</strong>, dan hari <strong>Minggu terjual 20 kg</strong>.</p>`,
         text: "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap kesimpulan berikut!",
         columns: ["Benar", "Salah"],
         rows: [
@@ -736,7 +703,7 @@
           "Penjualan hari Minggu lebih banyak daripada hari Sabtu."
         ],
         answer: [0, 0, 1],
-        explanation: "Tertinggi Sabtu (25 kg), total = 15+25+20 = 60 kg. Hari Minggu (20 kg) lebih sedikit dari Sabtu (25 kg)."
+        explanation: "Tertinggi Sabtu (25 kg), total = 15+25+20 = 60 kg. Minggu (20 kg) lebih sedikit dari Sabtu (25 kg)."
       }
     ];
 
